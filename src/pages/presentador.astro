@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+---
+
+<Base title="Presentador · Desarrollo potenciado por agentes">
+  <div class="pres">
+    <div class="current" data-box><Stage /></div>
+    <aside class="side">
+      <div class="meta">
+        <span data-count></span>
+        <span class="timer" data-timer>00:00</span>
+        <span data-clock></span>
+        <button data-reset>reiniciar</button>
+      </div>
+      <div class="label">siguiente</div>
+      <div class="next" data-next-box><div class="stage" data-next-stage></div></div>
+      <div class="label">notas</div>
+      <div class="notes-panel" data-notes></div>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import { applySteps, fitStage, initDeck } from '../scripts/deck';
+
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  const nextStage = document.querySelector<HTMLElement>('[data-next-stage]')!;
+  const notes = document.querySelector<HTMLElement>('[data-notes]')!;
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  fitStage(stage, document.querySelector<HTMLElement>('[data-box]')!);
+  fitStage(nextStage, document.querySelector<HTMLElement>('[data-next-box]')!);
+
+  initDeck(stage, {
+    main: false,
+    onChange({ i, step }, slides, maxSteps) {
+      count.textContent = `${i + 1} / ${slides.length} · paso ${step}/${maxSteps[i]}`;
+      notes.innerHTML = slides[i].querySelector('.notes')?.innerHTML ?? '';
+      // Vista previa de lo que muestra la próxima pulsación: el paso siguiente o la slide siguiente.
+      const sameSlide = step < maxSteps[i];
+      const source = sameSlide ? slides[i] : slides[i + 1];
+      nextStage.replaceChildren();
+      if (!source) return;
+      const clone = source.cloneNode(true) as HTMLElement;
+      clone.classList.add('active');
+      applySteps(clone, sameSlide ? step + 1 : 0);
+      nextStage.append(clone);
+    },
+  });
+
+  let start = Date.now();
+  const timer = document.querySelector<HTMLElement>('[data-timer]')!;
+  const clock = document.querySelector<HTMLElement>('[data-clock]')!;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const tick = () => {
+    const s = Math.floor((Date.now() - start) / 1000);
+    timer.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+    clock.textContent = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+  };
+  setInterval(tick, 1000);
+  tick();
+  document.querySelector('[data-reset]')!.addEventListener('click', () => {
+    start = Date.now();
+    tick();
+  });
+</script>
+
+<style>
+  .pres { position: fixed; inset: 0; display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; padding: 20px; }
+  .current, .next { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; }
+  .side { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .next { aspect-ratio: 16 / 9; flex: none; }
+  .meta { display: flex; gap: 16px; align-items: center; font: 400 16px/1 var(--mono); color: var(--muted); }
+  .timer { font-size: 28px; color: var(--accent); }
+  .meta button { margin-left: auto; font: 400 14px/1 var(--mono); color: var(--fg); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+  .label { font: 500 12px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-top: 6px; }
+  .notes-panel { flex: 1; overflow: auto; font-size: 20px; line-height: 1.5; color: var(--fg); padding-right: 8px; }
+  .notes-panel :global(p + p), .notes-panel :global(ul) { margin-top: 12px; }
+  .notes-panel :global(li) { margin-left: 20px; }
+</style>

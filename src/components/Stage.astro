@@ -1,0 +1,24 @@
+---
+import { slides } from '../lib/slides';
+---
+
+<div class="stage" data-stage>
+  <div class="statusbar">
+    <span class="dot"></span>
+    <span class="brand">doble<b>B.</b>cl</span>
+    <span class="sep">//</span>
+    <span>ia-fundamentals</span>
+    <span class="sep">/</span>
+    <span data-sb-section></span>
+    <span class="spacer"></span>
+    <span data-sb-count></span>
+  </div>
+  {
+    slides.map(({ Component, section, kicker }) => (
+      <section class="slide" data-section={section} data-kicker={kicker}>
+        <Component />
+      </section>
+    ))
+  }
+  <div class="progress"><span data-progress></span></div>
+</div>

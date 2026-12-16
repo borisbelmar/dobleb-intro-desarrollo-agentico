@@ -1,0 +1,21 @@
+---
+/**
+ * Contenido de una slide. El <section class="slide"> lo pone la página (src/pages/index.astro):
+ * sección y kicker salen de la carpeta src/slides/NN-seccion/.
+ *
+ * - layout: "default" (título arriba), "center" (contenido centrado vertical), "cover" (portada, sin kicker).
+ * - slot "notes": notas del presentador, visibles solo en /presentador/.
+ * - Pasos: data-step="n" aparece en el paso n; data-step-out="n" desaparece en el paso n.
+ */
+interface Props {
+  title?: string;
+  layout?: 'default' | 'center' | 'cover';
+}
+const { title, layout = 'default' } = Astro.props;
+---
+
+<div class:list={['slide-inner', layout]}>
+  {title && <h2 set:html={title} />}
+  <div class="slide-body"><slot /></div>
+  <aside class="notes"><slot name="notes" /></aside>
+</div>

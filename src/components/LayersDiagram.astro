@@ -1,0 +1,52 @@
+---
+/**
+ * Diagrama de capas: LLM → Asistente → Agente → Orquestación.
+ * - highlight: resalta una capa (las demás quedan en gris).
+ * - reveal: cada capa aparece en un paso, de adentro hacia afuera (pasos 1–4).
+ */
+type Layer = 'llm' | 'asistente' | 'agente' | 'orquestacion';
+interface Props {
+  highlight?: Layer;
+  reveal?: boolean;
+  class?: string;
+}
+const { highlight, reveal = false, class: className } = Astro.props;
+
+const layers: { id: Layer; name: string; desc: string; x: number; y: number; w: number; h: number; step: number }[] = [
+  { id: 'orquestacion', name: 'Orquestación', desc: '+ varios agentes coordinados', x: 2, y: 2, w: 1636, h: 616, step: 4 },
+  { id: 'agente', name: 'Agente', desc: '+ objetivo + herramientas + bucle + límites', x: 52, y: 82, w: 1536, h: 510, step: 3 },
+  { id: 'asistente', name: 'Asistente', desc: '+ system prompt + sesión', x: 102, y: 162, w: 1436, h: 404, step: 2 },
+];
+const state = (id: Layer) => (highlight ? (id === highlight ? 'hi' : 'dim') : 'base');
+---
+
+<svg class:list={['layers', className]} viewBox="0 0 1640 620" role="img" aria-label="Capas: LLM, Asistente, Agente, Orquestación">
+  {
+    layers.map((l) => (
+      <g class={state(l.id)} data-step={reveal ? l.step : undefined}>
+        <rect x={l.x} y={l.y} width={l.w} height={l.h} rx="14" />
+        <text x={l.x + 36} y={l.y + 52}>
+          <tspan class="n">{l.name}</tspan>
+          <tspan class="d" dx="22">{l.desc}</tspan>
+        </text>
+      </g>
+    ))
+  }
+  <g class={state('llm')} data-step={reveal ? 1 : undefined}>
+    <rect x="152" y="242" width="1336" height="296" rx="12" />
+    <text x="820" y="378" text-anchor="middle" class="core">LLM</text>
+    <text x="820" y="440" text-anchor="middle" class="d">texto → tokens → siguiente token · sin memoria</text>
+  </g>
+</svg>
+
+<style>
+  .layers { width: 100%; height: auto; display: block; }
+  rect { fill: none; stroke: var(--accent); stroke-width: 2; stroke-opacity: 0.55; }
+  .n { font: 500 34px var(--sans); fill: var(--fg); }
+  .d { font: 400 24px var(--mono); fill: var(--muted); }
+  .core { font: 300 72px var(--sans); fill: var(--accent); letter-spacing: -0.02em; }
+  .hi rect { stroke-opacity: 1; stroke-width: 4; }
+  .hi .n { fill: var(--accent); }
+  .dim rect { stroke: var(--muted-2); stroke-opacity: 1; }
+  .dim .n, .dim .core { fill: var(--muted); }
+</style>

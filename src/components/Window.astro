@@ -1,0 +1,19 @@
+---
+/** Ventana estilo macOS. Con `code` + `lang` resalta con Shiki; si no, renderiza el slot. */
+import { Code } from 'astro:components';
+
+interface Props {
+  title?: string;
+  code?: string;
+  lang?: string;
+  class?: string;
+}
+const { title = '', code, lang = 'text', class: className } = Astro.props;
+---
+
+<div class:list={['win', className]}>
+  <div class="win-bar"><i></i><i></i><i></i><span>{title}</span></div>
+  <div class="win-body">
+    {code ? <Code code={code} lang={lang as any} theme="css-variables" wrap /> : <slot />}
+  </div>
+</div>

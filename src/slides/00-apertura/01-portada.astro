@@ -1,0 +1,18 @@
+---
+import Slide from '../../components/Slide.astro';
+import Decode from '../../components/Decode.astro';
+---
+
+<Slide layout="cover">
+  <h1 class="rgb-idle"><Decode text="Desarrollo potenciado" /><br /><Decode text="por agentes" delay={700} /><span class="accent">.</span></h1>
+  <p class="lead muted">Una brújula para entender la IA generativa y aprender a usarla experimentando.</p>
+  <div class="row">
+    <span class="tag">Boris Belmar</span>
+    <span class="tag muted">dobleB.cl</span>
+    <span class="tag muted">ia-fundamentals.dobleb.cl</span>
+  </div>
+  <Fragment slot="notes">
+    <p>Presentarse. Hoy no enseñamos una herramienta: entregamos un mapa para que sigan explorando solos.</p>
+    <p>Atajos: flechas o PageDown avanzan, P abre esta ventana, F pantalla completa.</p>
+  </Fragment>
+</Slide>

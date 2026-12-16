@@ -1,0 +1,30 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const description = 'Clase introductoria a la IA generativa en el desarrollo de software: de LLMs a agentes, contexto y arneses.';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="dobleB.cl" />
+    <meta property="og:locale" content="es_CL" />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-jetbrains-mono" preload />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

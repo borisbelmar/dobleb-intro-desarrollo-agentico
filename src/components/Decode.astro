@@ -1,0 +1,12 @@
+---
+/** Efecto "decode" del sitio, sin JS: cada letra entra con retraso. Se reinicia al mostrarse la slide. */
+interface Props {
+  text: string;
+  delay?: number;
+}
+const { text, delay = 0 } = Astro.props;
+---
+
+<span class="decode" aria-label={text}>
+  {[...text].map((ch, i) => <span class="ch" aria-hidden="true" style={`animation-delay:${delay + i * 35}ms`}>{ch}</span>)}
+</span>

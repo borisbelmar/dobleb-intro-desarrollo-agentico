@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+---
+
+<Base title="Desarrollo potenciado por agentes · dobleB.cl">
+  <main class="viewport" data-viewport>
+    <Stage />
+  </main>
+  <nav class="deck-nav" aria-label="Navegación">
+    <button data-prev aria-label="Slide anterior">←</button>
+    <button data-next aria-label="Slide siguiente">→</button>
+  </nav>
+</Base>
+
+<script>
+  import { fitStage, initDeck } from '../scripts/deck';
+
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  fitStage(stage, document.querySelector<HTMLElement>('[data-viewport]')!);
+  const deck = initDeck(stage, { main: true });
+  document.querySelector('[data-prev]')!.addEventListener('click', deck.prev);
+  document.querySelector('[data-next]')!.addEventListener('click', deck.next);
+</script>
+
+<style>
+  .viewport { position: fixed; inset: 0; }
+  .deck-nav { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; opacity: 0.25; transition: opacity 0.2s; }
+  .deck-nav:hover, .deck-nav:focus-within { opacity: 1; }
+  .deck-nav button {
+    font: 400 16px/1 var(--mono);
+    color: var(--fg);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .deck-nav button:hover { border-color: var(--accent); color: var(--accent); }
+</style>
