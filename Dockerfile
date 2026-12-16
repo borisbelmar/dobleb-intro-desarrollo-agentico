@@ -8,8 +8,13 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-FROM nginx:alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+# Bun sirve dist/ y el quiz en vivo (WebSocket + SQLite nativos, sin node_modules).
+FROM oven/bun:1-alpine
+WORKDIR /app
+COPY --from=build /app/dist ./dist
+COPY server ./server
+COPY src/quiz ./src/quiz
+ENV PORT=80 DIST=/app/dist QUIZ_DB=/data/quiz.db
+VOLUME /data
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["bun", "server/index.ts"]

@@ -23,4 +23,6 @@ export default defineConfig({
   ],
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
+  // En dev el quiz corre aparte (`pnpm dev:quiz`, puerto 8787); en producción el mismo server/index.ts sirve todo.
+  vite: { server: { proxy: { '/ws': { target: 'ws://localhost:8787', ws: true } } } },
 });

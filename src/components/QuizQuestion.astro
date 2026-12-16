@@ -1,0 +1,72 @@
+---
+/**
+ * Slide de una pregunta del quiz en vivo (src/quiz/questions.ts). Sin la clave de presentador queda estática;
+ * con ella, src/scripts/quiz-host.ts muestra quién respondió y, al cerrar, la correcta, buenas/malas y el top 3.
+ * La alternativa correcta no se renderiza: solo la conoce el servidor.
+ */
+import Slide from './Slide.astro';
+import { QUESTIONS, questionById } from '../quiz/questions';
+
+interface Props {
+  id: string;
+}
+const q = questionById(Astro.props.id);
+if (!q) throw new Error(`Pregunta inexistente: ${Astro.props.id}`);
+const n = QUESTIONS.indexOf(q) + 1;
+const title = q.text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+---
+
+<Slide title={title}>
+  <div class="quiz" data-quiz-q={q.id}>
+    <div class="opts">
+      <div class="grid">
+        {
+          q.options.map((o, i) => (
+            <div class="opt" data-opt={i}>
+              <span class="letter">{'ABCD'[i]}</span>
+              <span class="txt">{o}</span>
+              <span class="n" data-count />
+            </div>
+          ))
+        }
+      </div>
+      <p class="callout" data-explain></p>
+    </div>
+    <aside class="panel">
+      <p class="label">Pregunta {n} de {QUESTIONS.length}</p>
+      <div class="quiz-static">
+        <p>Responde en</p>
+        <p class="mono accent" data-quiz-url>ia-fundamentals.dobleb.cl/live</p>
+        <p class="muted small">Responde rápido: la correcta suma más puntos mientras antes llegue.</p>
+      </div>
+      <div class="quiz-live" data-live></div>
+      <button class="quiz-btn host-only" data-close>Cerrar encuesta</button>
+    </aside>
+  </div>
+  <Fragment slot="notes">
+    <p>Pregunta {n} de {QUESTIONS.length} del quiz en vivo. Los alumnos la ven en su celular apenas llegas a esta slide; los nombres aparecen a medida que responden.</p>
+    <p>Cuando la mayoría respondió, o a los 30 segundos, aprieta “Cerrar encuesta”: se marca la correcta, buenas y malas, el top 3 y la explicación. Coméntala en una frase. Tiempo aprox.: 1,5 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .quiz { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 480px; gap: 56px; }
+  .opts { display: flex; flex-direction: column; gap: 28px; min-height: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .opt {
+    display: flex; align-items: center; gap: 22px; padding: 26px 28px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev);
+    transition: opacity 0.3s, border-color 0.3s, background 0.3s;
+  }
+  .letter { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 6px; font: 500 28px/1 var(--mono); color: var(--accent); background: var(--accent-dim); }
+  .txt { flex: 1; font-size: 30px; line-height: 1.3; }
+  .n { font: 500 30px/1 var(--mono); color: var(--muted); }
+  .opt.hi { border-color: var(--accent); background: var(--accent-dim); }
+  .opt.hi .n { color: var(--accent); }
+  .opt.dim { opacity: 0.45; }
+  [data-explain]:empty { display: none; }
+  .panel { display: flex; flex-direction: column; gap: 24px; padding-left: 48px; border-left: 1px solid var(--border); min-height: 0; overflow: hidden; }
+  .quiz-static { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-static .mono { font-size: 30px; word-break: break-all; }
+  .panel .quiz-btn { margin-top: auto; }
+</style>

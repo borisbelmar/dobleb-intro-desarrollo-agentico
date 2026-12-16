@@ -15,10 +15,12 @@ import Stage from '../components/Stage.astro';
 
 <script>
   import { fitStage, initDeck } from '../scripts/deck';
+  import { initQuizHost } from '../scripts/quiz-host';
 
   const stage = document.querySelector<HTMLElement>('[data-stage]')!;
   fitStage(stage, document.querySelector<HTMLElement>('[data-viewport]')!);
-  const deck = initDeck(stage, { main: true });
+  const quiz = initQuizHost(stage);
+  const deck = initDeck(stage, { main: true, onChange: ({ i }, slides) => quiz.onSlide(slides[i]) });
   document.querySelector('[data-prev]')!.addEventListener('click', deck.prev);
   document.querySelector('[data-next]')!.addEventListener('click', deck.next);
 </script>

@@ -1,0 +1,35 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Participa <span class="accent">en vivo</span>'>
+  <div class="join" data-quiz-join>
+    <div class="qr" data-quiz-qr></div>
+    <div class="info">
+      <p class="lead">Escanea el código o entra a</p>
+      <p class="url mono accent" data-quiz-url>ia-fundamentals.dobleb.cl/live</p>
+      <ul class="list">
+        <li>Entra con tu correo institucional y un apodo.</li>
+        <li>Cinco preguntas durante la clase: la correcta suma más puntos mientras antes respondas.</li>
+        <li>Al final, el ranking y un espacio para dejarme tus preguntas.</li>
+      </ul>
+      <div class="host host-only">
+        <p class="mono muted" data-join-status>Sin cuestionario activo</p>
+        <button class="quiz-btn" data-start>Lanzar cuestionario</button>
+      </div>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Antes de clase: abre el deck con <code>?host=CLAVE</code> una vez para cargar la clave; sin ella no aparecen los botones. Aprieta “Lanzar cuestionario” aquí: desde ese momento las preguntas se abren solas al llegar a su slide.</p>
+    <p>Da un minuto para que escaneen y entren. El contador muestra cuántos ya están dentro. Tiempo aprox.: 1 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .join { flex: 1; min-height: 0; display: grid; grid-template-columns: 560px 1fr; gap: 72px; align-items: center; }
+  .qr { width: 560px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--fg); }
+  .info { display: flex; flex-direction: column; gap: 28px; }
+  .slide .url { font-size: 48px; word-break: break-all; }
+  .host { display: flex; align-items: center; gap: 28px; }
+  .host p { font-size: 26px; }
+</style>

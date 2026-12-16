@@ -1,13 +1,16 @@
 # ia-fundamentals — Agent Guidelines
 
-Presentación "Desarrollo potenciado por agentes": clase introductoria de 90 min, online, para primer año de ingeniería informática (Chile). Astro 7, una slide = un componente. Publicada en https://ia-fundamentals.dobleb.cl.
+Presentación "Desarrollo potenciado por agentes": clase introductoria de 90 min, online, para primer año de ingeniería informática (Chile). Astro 7, una slide = un componente, más un quiz en vivo (Bun + WebSocket + SQLite) que los alumnos juegan desde el celular. Publicada en https://ia-fundamentals.dobleb.cl.
 
 ## Comandos
 
 ```bash
 pnpm dev               # http://localhost:4321 — Astro 7 se daemoniza: detener con `pnpm astro dev stop`
+pnpm dev:quiz          # servidor del quiz en :8787 con QUIZ_KEY=dev; `pnpm dev` le pasa /ws por proxy
 pnpm build             # dist/ estático
-pnpm check             # astro check (tipos). Requiere TypeScript 6: astro check no soporta TS 7
+pnpm start             # server/index.ts: sirve dist/ + /ws, igual que producción (puerto 8787 si no hay PORT)
+pnpm test              # prueba de punta a punta del quiz (levanta el servidor con una base temporal)
+pnpm check             # astro check + tsc -p server. Requiere TypeScript 6: astro check no soporta TS 7
 ```
 
 Atajos del deck: flechas / PageDown / PageUp avanzan y retroceden (incluye pasos), `P` abre `/presentador/`, `F` pantalla completa, `Home`/`End`. La URL `#14.2` es slide 14, paso 2.
@@ -25,10 +28,18 @@ src/
     LayersDiagram.astro             ← diagrama de capas (props: highlight, reveal)
     Decode.astro                    ← efecto decode del sitio, sin JS
     TempSampler.astro               ← widget de temperatura (JS vanilla)
+    QuizQuestion.astro              ← slide de una pregunta del quiz (prop: id)
   scripts/deck.ts                   ← navegación, pasos, hash, sync por BroadcastChannel
+  scripts/quiz-host.ts              ← controles del presentador en el deck + QR
+  scripts/quiz-socket.ts            ← WebSocket con reconexión (deck y alumnos)
+  quiz/questions.ts                 ← preguntas; `correct` solo lo usa el servidor
+  quiz/protocol.ts                  ← mensajes del WebSocket (tipos compartidos)
   pages/index.astro                 ← deck
   pages/presentador.astro           ← notas, vista previa, cronómetro
+  pages/live.astro                  ← app del alumno (/live/)
   styles/global.css                 ← tokens + todas las clases utilitarias
+server/index.ts                     ← Bun: sirve dist/, WebSocket /ws y SQLite
+server/quiz.e2e.ts                  ← `pnpm test`
 GLOSSARY.md                         ← vocabulario canónico de la clase
 ```
 
@@ -74,6 +85,33 @@ const code = `def promedio(notas, pesos):
 - El presentador clona el DOM de la slide siguiente para la vista previa: los widgets se inicializan con `querySelectorAll` al cargar y en la copia quedan estáticos. Eso es esperado.
 - Las animaciones CSS se reinician al mostrarse la slide (pasa de `display: none` a `block`); por eso `Decode` no necesita JS.
 - Con `pnpm dev`, el HMR recarga la página y corta scripts largos del navegador: verificar con el sitio quieto.
+- `tsconfig.json` tiene `types: []` y excluye `server/`: los tipos de Bun pisan los del DOM (`addEventListener` deja de tipar `KeyboardEvent`). El servidor se revisa con `server/tsconfig.json`.
+- `.msg` es la burbuja del chat en global.css: no reutilizar ese nombre en otras páginas.
+- El servidor guarda en memoria el gzip de cada archivo de `dist/`: después de `pnpm build`, reiniciar `pnpm start`.
+- Probar varios alumnos en un mismo navegador: las pestañas comparten localStorage, así que todas toman la última identidad guardada.
+
+## Quiz en vivo
+
+```mermaid
+sequenceDiagram
+  participant D as Deck (host)
+  participant S as server/index.ts
+  participant A as Alumnos /live/
+  D->>S: host(clave), start
+  D->>S: stage(slide actual)
+  S->>A: estado (pregunta abierta)
+  A->>S: answer
+  S->>D: quién respondió
+  D->>S: close
+  S->>A: correcta, puntos, top 3
+```
+
+- **Clave del presentador**: abrir el deck una vez con `?host=CLAVE` (la de `QUIZ_KEY`); queda en localStorage y se borra de la URL. Sin clave no aparecen los botones y las slides del quiz se ven estáticas. Clave errónea: alerta y se borra.
+- **Sesión**: "Lanzar cuestionario" en `00-apertura/02-participa` crea una sesión nueva (cierra la anterior; el ranking parte de cero). Termina con "Cerrar cuestionario" en `09-brujula/05-preguntas`. El estado vive en SQLite: un redeploy en plena clase no lo pierde.
+- **El servidor sigue la slide del deck**: en una slide con `[data-quiz-q]` la pregunta se abre para los alumnos; en `[data-quiz-final]` ven su resultado y el cuadro de preguntas; en cualquier otra, su puntaje, top 3 e historial. Si pasas de largo por una pregunta y nadie respondió, al volver el reloj parte de nuevo.
+- **Puntaje**: correcta = 1000 si es instantánea, baja lineal hasta 500 a los 20 s; incorrecta 0. Solo suman preguntas cerradas, así el puntaje no delata la correcta.
+- **Alumnos**: cualquier correo válido + apodo (2–20 caracteres, único por sesión). No hay verificación del correo. Máximo 5 preguntas al profe por alumno; en la slide final, clic en una pregunta la oculta.
+- **Agregar una pregunta**: sumarla a `src/quiz/questions.ts` (texto ≤ 90 caracteres, alternativas ≤ 48) y crear `src/slides/NN-seccion/NN-quiz.astro` con `<QuizQuestion id="qN" />`. Las alternativas correctas están en el repo público.
 
 ## Estilo
 
@@ -104,11 +142,11 @@ Modelos, precios, planes y ofertas están **verificados al 16-dic-2026** y envej
 
 ## Demo en vivo
 
-`08-arneses/04-demo` es la transcripción de respaldo; el prompt exacto y el plan B están en sus notas. El `AGENTS.md` de ejemplo de `06-anatomia/02-instrucciones` incluye la regla `ROUND_HALF_UP`: si la demo usa ese archivo, el agente acierta a la primera y no se ve el bucle de error y corrección. Para la demo, quitar esa regla.
+`08-arneses/04-demo` es solo el título "Demo en vivo": el contenido lo decide el presentador en el momento. Si la demo es la calculadora de notas, ojo: el `AGENTS.md` de ejemplo de `06-anatomia/02-instrucciones` incluye la regla `ROUND_HALF_UP` y con ella el agente acierta a la primera, sin bucle de error y corrección.
 
 ## Verificación
 
-1. `pnpm check` y `pnpm build` sin errores.
+1. `pnpm check` y `pnpm build` sin errores; `pnpm test` si se toca el quiz.
 2. Visual: `pnpm dev`, abrir `http://localhost:4321/#N.99` (paso máximo) para cada slide tocada y confirmar que nada se sale. Chequeo rápido de desborde desde la consola, recorriendo todas las slides:
 
 ```js
@@ -122,6 +160,7 @@ for (let i = 0; i < ss.length; i++) {
 ```
 
 3. Si cambia navegación o notas: abrir `/presentador/` junto al deck y confirmar que avanzan juntos.
+4. Quiz en el navegador: `pnpm build && QUIZ_KEY=dev pnpm start`, deck en `http://localhost:8787/?host=dev`, alumnos en `/live/` con viewport de celular.
 
 ## Despliegue
 
@@ -133,7 +172,8 @@ for (let i = 0; i < ss.length; i++) {
   | `main` | production      | https://ia-fundamentals.dobleb.cl      |
 
 - Flujo: trabajar y pushear en `dev`, revisar en dev, después mergear `dev` → `main`.
-- `Dockerfile`: `node:24-alpine` + `pnpm@12.23.0` para compilar, `nginx:alpine` para servir. El build descarga las fuentes de Google: necesita red.
+- `Dockerfile`: `node:24-alpine` + `pnpm@12.23.0` para compilar, `oven/bun:1-alpine` para servir (`server/index.ts` en el puerto 80, sin `node_modules`). El build descarga las fuentes de Google: necesita red.
+- Cada app necesita en Dokploy: variable de entorno `QUIZ_KEY` (clave del presentador) y un volumen montado en `/data` (base `/data/quiz.db`). Sin volumen, cada deploy borra el quiz; sin `QUIZ_KEY`, no hay controles del presentador. Al mergear a `main` por primera vez, configurar ambos en la app de producción antes del deploy.
 - Dominios: CNAME → `dobleb.cl` sin proxy en Cloudflare (gestionados desde el proveedor DNS `dobleb-cloudflare` de Dokploy), Let's Encrypt, puerto 80.
 - Dominio nuevo: crear primero el registro DNS y después el dominio en Dokploy. Si Traefik pide el certificado antes de que exista el DNS, falla, sirve `TRAEFIK DEFAULT CERT` y no reintenta solo; reescribir el dominio igual no basta (Traefik ignora config sin cambios). Para forzar el reintento: desactivar HTTPS del dominio y volver a activarlo.
 - Verificar después de desplegar: `curl -s https://ia-fundamentals.dobleb.cl/ | grep -o 'data-kicker="' | wc -l` debe dar el total de slides (el CSS inline también menciona `data-kicker`, por eso el `="`). El contenedor nuevo tarda unos segundos en reemplazar al anterior después de que el deploy queda `done`.

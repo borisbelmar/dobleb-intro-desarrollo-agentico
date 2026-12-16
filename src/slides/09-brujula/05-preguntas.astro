@@ -1,0 +1,34 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Tus <span class="accent">preguntas</span>'>
+  <div class="final" data-quiz-final>
+    <div class="left">
+      <div class="quiz-static">
+        <p class="lead">Escribe tu pregunta en</p>
+        <p class="url mono accent" data-quiz-url>ia-fundamentals.dobleb.cl/live</p>
+      </div>
+      <ul class="asks quiz-live" data-asks></ul>
+    </div>
+    <aside class="panel">
+      <div class="quiz-live" data-final-live></div>
+      <button class="quiz-btn host-only" data-end>Cerrar cuestionario</button>
+    </aside>
+  </div>
+  <Fragment slot="notes">
+    <p>En esta slide los alumnos ven su resultado final y un cuadro para mandarte preguntas; aparecen aquí, la más nueva arriba. Clic en una pregunta la oculta de la pantalla.</p>
+    <p>Al terminar, aprieta “Cerrar cuestionario”: los alumnos ven su puntaje final y ya no se reciben preguntas.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .final { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 480px; gap: 56px; }
+  .left { min-height: 0; display: flex; flex-direction: column; }
+  .left .quiz-static { display: flex; flex-direction: column; gap: 20px; }
+  .slide .url { font-size: 48px; }
+  .asks { flex: 1; min-height: 0; }
+  .panel { display: flex; flex-direction: column; gap: 24px; padding-left: 48px; border-left: 1px solid var(--border); }
+  .panel .quiz-btn { margin-top: auto; }
+  .final:not(.quiz-on) .panel { border-left: 0; }
+</style>

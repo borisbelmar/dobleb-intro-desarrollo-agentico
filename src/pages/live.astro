@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="En vivo · Desarrollo potenciado por agentes">
+  <main class="live">
+    <header class="top">
+      <span class="brand">doble<b>B.</b>cl <span class="sep">//</span> en vivo</span>
+      <span class="net" data-net></span>
+    </header>
+    <form class="join" data-join hidden>
+      <h1>Participa</h1>
+      <label>Correo institucional <input type="email" name="email" required maxlength="254" autocomplete="email" /></label>
+      <label>Apodo para el ranking <input name="nick" required minlength="2" maxlength="20" autocomplete="nickname" /></label>
+      <p class="err" data-err></p>
+      <button>Entrar</button>
+    </form>
+    <section data-view><p class="muted">Conectando…</p></section>
+  </main>
+</Base>
+
+<script>
+  import { connectQuiz } from '../scripts/quiz-socket';
+  import type { StudentState } from '../quiz/protocol';
+
+  const ID_STORE = 'ia-fundamentals-live';
+  type Identity = { email: string; nick: string };
+
+  const form = document.querySelector<HTMLFormElement>('[data-join]')!;
+  const view = document.querySelector<HTMLElement>('[data-view]')!;
+  const err = document.querySelector<HTMLElement>('[data-err]')!;
+  const net = document.querySelector<HTMLElement>('[data-net]')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const LETTERS = 'ABCD';
+
+  let id: Identity | null = JSON.parse(localStorage.getItem(ID_STORE) ?? 'null');
+  let state: StudentState | null = null;
+  let editing = !id;
+  /** Respuesta enviada y todavía sin confirmar: "q1:2". */
+  let sent = '';
+
+  const sock = connectQuiz({
+    open: () => id && sock.send({ t: 'join', ...id }),
+    status: (up) => (net.textContent = up ? '' : 'reconectando…'),
+    message(m) {
+      if (m.t === 'joined') {
+        id = { email: m.email, nick: m.nick };
+        localStorage.setItem(ID_STORE, JSON.stringify(id));
+        editing = false;
+        err.textContent = '';
+      } else if (m.t === 'error') {
+        err.textContent = m.msg;
+        editing = true;
+      } else if (m.t === 'state') {
+        state = m;
+      }
+      render();
+    },
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    sock.send({ t: 'join', email: String(data.get('email')), nick: String(data.get('nick')) });
+  });
+
+  view.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const choice = t.closest<HTMLElement>('[data-choice]');
+    if (choice && state?.question) {
+      sent = `${state.question.id}:${choice.dataset.choice}`;
+      sock.send({ t: 'answer', q: state.question.id, choice: Number(choice.dataset.choice) });
+      render();
+    } else if (t.closest('[data-edit]')) {
+      editing = true;
+      render();
+    }
+  });
+
+  view.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const box = view.querySelector<HTMLTextAreaElement>('textarea')!;
+    if (!box.value.trim()) return;
+    sock.send({ t: 'ask', text: box.value });
+    box.value = '';
+  });
+
+  function render() {
+    form.hidden = !editing;
+    if (editing) {
+      form.email.value ||= id?.email ?? '';
+      form.nick.value ||= id?.nick ?? '';
+      view.innerHTML = '';
+      return;
+    }
+    if (!state || !id) return;
+    const draft = view.querySelector('textarea')?.value ?? '';
+    const { me, question: q, top3, history } = state;
+
+    const top = top3.length
+      ? `<p class="label">Top 3</p><ol class="rank">${top3.map((r) => `<li><span>${esc(r.nick)}</span><b>${r.score}</b></li>`).join('')}</ol>`
+      : '';
+    const score = me
+      ? `<div class="score"><div><b>${me.score}</b><span>puntos</span></div><div><b>${me.score ? `${me.rank}°` : '–'}</b><span>lugar</span></div><div><b>${me.good}/${history.length}</b><span>buenas</span></div></div>`
+      : '';
+    const verdict = me && me.good > 0 && me.good * 2 >= history.length
+      ? `<p class="say ok">Felicitaciones, ${esc(me.nick)}. Respondiste bien ${me.good} de ${history.length}.</p>`
+      : `<p class="say">La próxima vez será mejor. Lo importante ahora: experimentar.</p>`;
+    const who = `<p class="who">${esc(id.nick)} · ${esc(id.email)} <button class="link" data-edit>cambiar</button></p>`;
+
+    let html: string;
+    if (state.session === 'none') {
+      html = `<p class="say">Listo, ${esc(id.nick)}. El cuestionario parte pronto: deja esta pestaña abierta.</p>`;
+    } else if (state.session === 'ended') {
+      html = me ? `<p class="label">Cuestionario cerrado</p>${verdict}${score}${top}` : '<p class="say">El cuestionario terminó.</p>';
+    } else if (!me) {
+      html = '<p class="say">Uniéndote al cuestionario…</p>';
+    } else if (state.stage === 'question' && q && q.status === 'open') {
+      const mine = q.mine ?? (sent.startsWith(`${q.id}:`) ? Number(sent.split(':')[1]) : undefined);
+      html = `<p class="label">Pregunta ${q.n} de ${q.total}</p><h2>${esc(q.text)}</h2>` + (mine === undefined
+        ? `<div class="opts">${q.options.map((o, i) => `<button data-choice="${i}"><b>${LETTERS[i]}</b>${esc(o)}</button>`).join('')}</div>`
+        : `<p class="say">Respondiste <b>${LETTERS[mine]}</b>. Espera a que se cierre la encuesta.</p>`);
+    } else if (state.stage === 'question' && q?.result) {
+      const { correct, explain } = q.result;
+      const head = q.mine === undefined ? '<p class="say">Sin respuesta.</p>'
+        : q.mine === correct ? `<p class="say ok">Correcta · +${q.points}</p>` : '<p class="say bad">Incorrecta.</p>';
+      html = `<p class="label">Pregunta ${q.n} de ${q.total}</p>${head}<h2>${esc(q.text)}</h2>
+        <p class="answer"><b>${LETTERS[correct]}</b>${esc(q.options[correct])}</p><p class="muted">${esc(explain)}</p>${score}${top}`;
+    } else if (state.stage === 'final') {
+      const canAsk = state.asks < state.maxAsks;
+      html = `${verdict}${score}${top}<p class="label">Tu pregunta para el profe</p>` + (canAsk
+        ? `<form class="ask"><textarea maxlength="280" rows="3" required placeholder="Escribe tu pregunta"></textarea><button>Enviar pregunta</button></form>`
+        : '') + (state.asks ? `<p class="muted">Enviaste ${state.asks} de ${state.maxAsks}.</p>` : '');
+    } else {
+      const past = history.map((h, i) => {
+        const res = h.mine === undefined ? 'sin respuesta' : h.mine === h.correct ? `+${h.points}` : 'incorrecta';
+        return `<li><span>${i + 1}. ${esc(h.text)}</span><em class="${h.mine === h.correct ? 'ok' : ''}">${res}</em></li>`;
+      }).join('');
+      html = `<p class="say">Atento a la próxima pregunta.</p>${score}${top}${past ? `<p class="label">Tus respuestas</p><ol class="past">${past}</ol>` : ''}`;
+    }
+    view.innerHTML = who + html;
+    const box = view.querySelector('textarea');
+    if (box) box.value = draft;
+  }
+</script>
+
+<style is:global>
+  body:has(.live) { overflow: auto; }
+  .live { max-width: 540px; margin: 0 auto; padding: 20px 20px 48px; display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.5; }
+  .live .top { display: flex; justify-content: space-between; font: 400 14px/1 var(--mono); color: var(--muted); }
+  .live .brand b { color: var(--accent); font-weight: 400; }
+  .live .sep { color: var(--muted-2); }
+  .live .net { color: var(--warn); }
+  .live h1 { font: 300 40px/1.1 var(--sans); letter-spacing: -0.02em; }
+  .live h2 { font: 400 24px/1.3 var(--sans); }
+  .live .label { font: 500 13px/1.2 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .live .muted { color: var(--muted); }
+  .live [data-view] { display: flex; flex-direction: column; gap: 18px; }
+  .live .join { display: flex; flex-direction: column; gap: 16px; }
+  .live .join[hidden] { display: none; }
+  .live label { display: flex; flex-direction: column; gap: 6px; font: 400 14px/1.2 var(--mono); color: var(--muted); }
+  .live input, .live textarea {
+    font: 400 18px/1.4 var(--sans); color: var(--fg); background: var(--bg-elev);
+    border: 1px solid var(--border); border-radius: 6px; padding: 14px; width: 100%; resize: vertical;
+  }
+  .live input:focus, .live textarea:focus { outline: none; border-color: var(--accent); }
+  .live button { font: 500 17px/1.2 var(--mono); color: var(--bg); background: var(--accent); border: 0; border-radius: 6px; padding: 16px; cursor: pointer; }
+  .live button.link { background: none; color: var(--accent); padding: 0; font: inherit; text-decoration: underline; }
+  .live .err { color: var(--danger); min-height: 1.5em; }
+  .live .who { font: 400 13px/1.4 var(--mono); color: var(--muted); word-break: break-all; }
+  .live .say { font-size: 22px; line-height: 1.35; }
+  .live .say.ok { color: var(--accent); }
+  .live .say.bad { color: var(--danger); }
+  .live .opts { display: grid; gap: 12px; }
+  .live .opts button, .live .answer {
+    display: flex; gap: 14px; align-items: center; text-align: left; font: 400 18px/1.35 var(--sans);
+    color: var(--fg); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 16px;
+  }
+  .live .opts button:active { border-color: var(--accent); background: var(--accent-dim); }
+  .live .opts b, .live .answer b { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 6px; font: 500 18px/1 var(--mono); color: var(--accent); background: var(--accent-dim); }
+  .live .answer { border-color: var(--accent); background: var(--accent-dim); }
+  .live .score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .live .score div { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--bg-elev); }
+  .live .score b { display: block; font: 300 30px/1.1 var(--sans); color: var(--accent); }
+  .live .score span { font: 400 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .live .rank, .live .past { list-style: none; display: grid; gap: 8px; }
+  .live .rank { counter-reset: n; }
+  .live .rank li { counter-increment: n; display: flex; gap: 12px; }
+  .live .rank li::before { content: counter(n); color: var(--accent); font-family: var(--mono); }
+  .live .rank li span, .live .past li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .live .rank b { font: 500 16px/1.5 var(--mono); color: var(--accent); }
+  .live .past li { display: flex; gap: 12px; font-size: 15px; color: var(--muted); }
+  .live .past em { font: normal 400 14px/1.5 var(--mono); white-space: nowrap; }
+  .live .past em.ok { color: var(--accent); }
+  .live .ask { display: flex; flex-direction: column; gap: 10px; }
+</style>

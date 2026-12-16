@@ -23,6 +23,7 @@ import Stage from '../components/Stage.astro';
 
 <script>
   import { applySteps, fitStage, initDeck } from '../scripts/deck';
+  import { fillQr } from '../scripts/quiz-host';
 
   const stage = document.querySelector<HTMLElement>('[data-stage]')!;
   const nextStage = document.querySelector<HTMLElement>('[data-next-stage]')!;
@@ -30,6 +31,7 @@ import Stage from '../components/Stage.astro';
   const count = document.querySelector<HTMLElement>('[data-count]')!;
   fitStage(stage, document.querySelector<HTMLElement>('[data-box]')!);
   fitStage(nextStage, document.querySelector<HTMLElement>('[data-next-box]')!);
+  fillQr(stage);
 
   initDeck(stage, {
     main: false,

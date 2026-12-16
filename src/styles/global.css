@@ -234,6 +234,36 @@ table.t tr.hi td { color: var(--accent); }
 .slide [data-step].on { opacity: 1; transform: none; }
 .slide [data-step-out].off { display: none; }
 
+/* ============ Quiz en vivo (lo llena src/scripts/quiz-host.ts) ============ */
+/* Controles del presentador: solo con la clave cargada (?host=CLAVE). */
+html:not(.quiz-host) .host-only { display: none; }
+.quiz-btn { align-self: flex-start; font: 500 24px/1 var(--mono); color: var(--bg); background: var(--accent); border: 0; border-radius: 6px; padding: 18px 26px; cursor: pointer; }
+.quiz-btn:disabled { background: var(--border); color: var(--muted); cursor: default; }
+.quiz-live { display: none; }
+.quiz-on .quiz-live { display: flex; flex-direction: column; gap: 22px; }
+.quiz-on .quiz-static { display: none !important; }
+[data-quiz-qr] svg { display: block; width: 100%; height: auto; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { font: 400 26px/1 var(--mono); padding: 9px 14px; border-radius: 18px; background: var(--tok-alt); color: var(--fg); }
+.slide .quiz-count { font-size: 30px; color: var(--muted); }
+.quiz-count b { display: block; font: 300 110px/1 var(--sans); letter-spacing: -0.04em; color: var(--accent); }
+.quiz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.quiz-stats div { border: 1px solid var(--accent); background: var(--accent-dim); border-radius: 8px; padding: 18px 22px; }
+.quiz-stats b { display: block; font: 300 80px/1 var(--sans); color: var(--accent); }
+.quiz-stats span { font: 500 20px/1.6 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.quiz-stats .bad { border-color: var(--danger); background: var(--danger-dim); }
+.quiz-stats .bad b { color: var(--danger); }
+ol.top3 { list-style: none; display: grid; gap: 14px; counter-reset: n; }
+ol.top3 li { counter-increment: n; display: flex; align-items: baseline; gap: 18px; font-size: 30px; }
+ol.top3 li::before { content: counter(n); width: 26px; font: 500 26px/1 var(--mono); color: var(--accent); }
+ol.top3 li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ol.top3 li b { font: 500 26px/1 var(--mono); color: var(--accent); }
+.asks { list-style: none; display: grid; gap: 14px; align-content: start; overflow: hidden; }
+.slide .asks li { font-size: 30px; padding: 16px 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); cursor: pointer; }
+.slide .asks li:hover { border-color: var(--danger); }
+.slide .asks li.empty { color: var(--muted); border-style: dashed; cursor: default; }
+
 /* ============ Efectos (solo portada y cierre) ============ */
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 @keyframes blink { 50% { opacity: 0; } }

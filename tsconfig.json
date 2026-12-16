@@ -1,5 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "exclude": ["dist", "server"],
+  // Sin @types automáticos: los tipos de Bun (server/) pisan los del DOM en el código del navegador.
+  "compilerOptions": { "types": [] }
 }
