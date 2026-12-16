@@ -125,9 +125,17 @@ for (let i = 0; i < ss.length; i++) {
 
 ## Despliegue
 
-- Push a `main` → Dokploy despliega solo (webhook de GitHub). Proyecto "IA Fundamentals", app "Deck", build `Dockerfile`.
+- Dos entornos en el proyecto Dokploy "IA Fundamentals", ambos con la app "Deck" (build `Dockerfile`), y cada push a su rama despliega solo (webhook de GitHub):
+
+  | Rama   | Entorno Dokploy | URL                                    |
+  |--------|-----------------|----------------------------------------|
+  | `dev`  | development     | https://dev.ia-fundamentals.dobleb.cl  |
+  | `main` | production      | https://ia-fundamentals.dobleb.cl      |
+
+- Flujo: trabajar y pushear en `dev`, revisar en dev, después mergear `dev` → `main`.
 - `Dockerfile`: `node:24-alpine` + `pnpm@12.23.0` para compilar, `nginx:alpine` para servir. El build descarga las fuentes de Google: necesita red.
-- Dominio `ia-fundamentals.dobleb.cl`: CNAME → `dobleb.cl` sin proxy en Cloudflare (gestionado desde el proveedor DNS `dobleb-cloudflare` de Dokploy), Let's Encrypt, puerto 80.
+- Dominios: CNAME → `dobleb.cl` sin proxy en Cloudflare (gestionados desde el proveedor DNS `dobleb-cloudflare` de Dokploy), Let's Encrypt, puerto 80.
+- Dominio nuevo: crear primero el registro DNS y después el dominio en Dokploy. Si Traefik pide el certificado antes de que exista el DNS, falla, sirve `TRAEFIK DEFAULT CERT` y no reintenta solo; reescribir el dominio igual no basta (Traefik ignora config sin cambios). Para forzar el reintento: desactivar HTTPS del dominio y volver a activarlo.
 - Verificar después de desplegar: `curl -s https://ia-fundamentals.dobleb.cl/ | grep -o 'data-kicker="' | wc -l` debe dar el total de slides (el CSS inline también menciona `data-kicker`, por eso el `="`). El contenedor nuevo tarda unos segundos en reemplazar al anterior después de que el deploy queda `done`.
 
 ## Commits
