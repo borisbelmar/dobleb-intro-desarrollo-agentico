@@ -5,31 +5,31 @@ const capas = [
   {
     step: 1,
     capa: 'LLM',
-    titulo: 'Pasante brillante',
+    titulo: 'Practicante brillante',
     texto: 'Sabe mucho. Tiene amnesia anterógrada: no recuerda la llamada anterior.',
   },
   {
     step: 2,
     capa: 'Asistente',
-    titulo: 'Pasante con reglamento',
+    titulo: 'Practicante con reglamento',
     texto: 'Tiene un reglamento (system prompt) y una libreta: la sesión del chat. Responde. No actúa.',
   },
   {
     step: 3,
     capa: 'Agente',
-    titulo: 'Pasante con computador',
+    titulo: 'Practicante con computador',
     texto: 'Usa herramientas (tools): terminal, archivos, internet. Tiene un objetivo y límites. Actúa y verifica.',
   },
   {
     step: 4,
     capa: 'Orquestación',
     titulo: 'Equipo con coordinador',
-    texto: 'Varios pasantes trabajan en paralelo. Un coordinador reparte el trabajo y revisa.',
+    texto: 'Varios practicantes trabajan en paralelo. Un coordinador reparte el trabajo y revisa.',
   },
 ];
 ---
 
-<Slide title='Cada capa, <span class="accent">un pasante distinto</span>'>
+<Slide title='Cada capa, <span class="accent">un practicante distinto</span>'>
   <div class="grid-4 fill">
     {capas.map((c) => (
       <div class="card" data-step={c.step}>
