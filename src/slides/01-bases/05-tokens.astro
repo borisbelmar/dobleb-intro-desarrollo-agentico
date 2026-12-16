@@ -1,0 +1,27 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const es = ['Des', 'arrollo', ' pot', 'enciado', ' por', ' agentes'];
+const en = ['Agent', '-powered', ' development'];
+---
+
+<Slide title='¿Qué es un <span class="accent">token</span>?'>
+  <div class="lead">Trozo de texto que el modelo lee y escribe. Es la unidad de costo y de límite.</div>
+  <div class="block">
+    <div class="label">Desarrollo potenciado por agentes · 6 tokens</div>
+    <div class="toks">{es.map((t) => <span>{t}</span>)}</div>
+  </div>
+  <div class="block" data-step="1">
+    <div class="label">Agent-powered development · 3 tokens</div>
+    <div class="toks">{en.map((t) => <span>{t}</span>)}</div>
+  </div>
+  <div class="callout" data-step="2">El español gasta el doble de tokens en este título.</div>
+  <Fragment slot="notes">
+    <p>Pidan que cuenten los trozos del título en español: son 6. En inglés, 3.</p>
+    <p>El token es lo que se cobra y lo que cabe en el contexto; por eso el español gasta más. Transición: el modelo no ve letras, y eso explica un error clásico. Tiempo: 1.5 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .block { display: flex; flex-direction: column; gap: 16px; }
+</style>

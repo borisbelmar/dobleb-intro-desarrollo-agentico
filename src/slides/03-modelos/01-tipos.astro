@@ -1,0 +1,47 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const tipos = [
+  {
+    step: 1,
+    titulo: 'Modelo fundacional',
+    texto: 'Entrenado con datos amplios. Sirve de base para muchos usos.',
+    ejemplos: ['Claude', 'GPT-6', 'Gemini 4'],
+  },
+  {
+    step: 2,
+    titulo: 'Modelo de frontera',
+    texto: 'El más capaz disponible en un momento. La categoría envejece en meses.',
+    ejemplos: ['Fable 5.2', 'GPT-6.3 Astra'],
+  },
+  {
+    step: 3,
+    titulo: 'Pesos abiertos (open weights)',
+    texto: 'Sus parámetros se descargan y se corren en tu máquina.',
+    ejemplos: ['Qwen', 'Gemma 4', 'Mistral Large 4', 'DeepSeek'],
+  },
+];
+---
+
+<Slide title='Tres <span class="accent">términos</span> que vas a leer'>
+  <div class="grid-3 fill">
+    {tipos.map((t) => (
+      <div class="card" data-step={t.step}>
+        <h3>{t.titulo}</h3>
+        <p>{t.texto}</p>
+        <div class="ej">
+          {t.ejemplos.map((e) => <span class="tag muted">{e}</span>)}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="callout">Los nombres de modelos cambian. Estos tres términos se quedan.</div>
+  <Fragment slot="notes">
+    <p>Escribir los tres términos en la pizarra. Fundacional es la base para muchos usos. De frontera es lo más capaz hoy, y esa categoría envejece en meses. Tiempo aprox. 1 min.</p>
+    <p>Pesos abiertos se pueden descargar y correr en su propia máquina. Ojo: no es lo mismo que open source. Transición: no todos los modelos sirven igual para todo.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .ej { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+</style>

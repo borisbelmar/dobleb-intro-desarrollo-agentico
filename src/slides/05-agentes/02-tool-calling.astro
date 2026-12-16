@@ -1,0 +1,20 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const toolCall = '{"tool": "web_search", "args": {"q": "pronóstico Santiago mañana"}}';
+const toolResult = '{"resultados": 5, "texto": "…"}';
+---
+
+<Slide title='El modelo <span class="accent">pide</span>, el arnés ejecuta'>
+  <div class="chat">
+    <div class="msg user" data-step="1">¿Qué tiempo hará mañana en Santiago?</div>
+    <div class="msg ai" data-step="2"><code>{toolCall}</code></div>
+    <div class="msg tool" data-step="3">{toolResult}</div>
+    <div class="msg ai" data-step="4">Según la fuente consultada, mañana: [pronóstico]. Fuente: [enlace].</div>
+  </div>
+  <p class="lead" data-step="5">El modelo no ejecuta nada. <span class="accent">Pide.</span></p>
+  <Fragment slot="notes">
+    <p>Recorran la secuencia: la pregunta, el JSON que escribe el modelo para pedir una búsqueda, el resultado que devuelve el arnés y la respuesta final. Esto es tool calling: la herramienta (tool) la pide el modelo y la ejecuta el arnés.</p>
+    <p>Remate: el modelo no ejecuta nada, pide. Transición: con eso, ¿qué piezas tiene un agente?</p>
+  </Fragment>
+</Slide>

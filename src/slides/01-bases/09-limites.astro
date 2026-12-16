@@ -1,0 +1,28 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Tres <span class="accent">límites</span>'>
+  <div class="grid-3">
+    <div class="card">
+      <div class="label">Fecha de corte</div>
+      <h3>«¿Quién ganó el partido de ayer?»</h3>
+      <p>Sin herramientas, no lo sabe. Su conocimiento termina en una fecha.</p>
+    </div>
+    <div class="card warn">
+      <div class="label">Alucinación</div>
+      <h3>Inventa con la misma seguridad.</h3>
+      <p>Una respuesta falsa suena igual que una verdadera.</p>
+    </div>
+    <div class="card hi">
+      <div class="label">No determinista</div>
+      <h3>Mismo prompt, respuestas distintas.</h3>
+      <p>Sale del muestreo que vieron con la temperatura.</p>
+    </div>
+  </div>
+  <div class="callout warn">Ninguno se arregla con un prompt mejor. Hay que verificar.</div>
+  <Fragment slot="notes">
+    <p>Pregunten: ¿quién ganó el partido de ayer? Sin herramientas, el modelo no lo sabe; su conocimiento termina en una fecha de corte.</p>
+    <p>Luego la alucinación: una respuesta falsa suena igual que una verdadera. Y el mismo prompt puede dar respuestas distintas. Transición: cierran las bases; ahora las capas. Tiempo: 1 min.</p>
+  </Fragment>
+</Slide>

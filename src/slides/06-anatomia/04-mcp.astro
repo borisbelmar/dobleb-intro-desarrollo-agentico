@@ -1,0 +1,29 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='MCP: el <span class="accent">USB-C</span> de los agentes'>
+  <p class="lead">MCP (Model Context Protocol): un enchufe estándar para el agente.</p>
+  <div class="flow diagram">
+    <div class="node hi">Agente</div>
+    <span class="arrow">↔</span>
+    <div class="node hi">Cliente MCP<br /><span class="muted">dentro del arnés</span></div>
+    <span class="arrow" data-step="1">↔</span>
+    <div class="servers" data-step="1">
+      <div class="node">Servidor GitHub</div>
+      <div class="node">Servidor base de datos</div>
+      <div class="node">Servidor Outline</div>
+      <div class="node">Servidor navegador</div>
+    </div>
+  </div>
+  <div class="callout" data-step="2">Un servidor se escribe una vez y sirve a cualquier arnés compatible.</div>
+  <Fragment slot="notes">
+    <p>MCP es un protocolo abierto: define cómo el agente pide datos o acciones a un sistema externo. El agente habla con un cliente MCP que vive dentro del arnés.</p>
+    <p>Cada servidor expone herramientas y datos de un sistema: GitHub, una base de datos, Outline, un navegador. No es lo mismo que una API: la API es la puerta del servicio, MCP es el enchufe estándar para usarla. Transición: y ahora, la pieza de procedimiento, las skills. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .diagram { justify-content: center; }
+  .servers { display: grid; gap: 16px; }
+</style>

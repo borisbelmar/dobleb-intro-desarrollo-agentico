@@ -1,0 +1,16 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+
+const prompt = `Actúa como tutor socrático. Estoy aprendiendo a calcular un promedio ponderado de notas en Python (escala 1.0 a 7.0, apruebo con 4.0). No me des la solución: hazme una pregunta a la vez y espera mi respuesta.`;
+---
+
+<Slide title='Pruébalo <span class="accent">ahora (2 min)</span>'>
+  <p class="lead">Abre <a href="https://duck.ai">https://duck.ai</a> (chat gratis, sin cuenta) y pega este prompt.</p>
+  <Window title="tutor-socratico.txt" code={prompt} lang="text" />
+  <p class="callout" data-step="1">Si te entrega la solución, responde tu paso y pide la siguiente pregunta.</p>
+  <Fragment slot="notes">
+    <p>Dos minutos. Cada uno abre duck.ai, pega el prompt y responde una pregunta a la vez.</p>
+    <p>Si el modelo entrega la solución completa, pídanle una pista, no la respuesta. Si duck.ai no carga, cualquier asistente gratis sirve.</p>
+  </Fragment>
+</Slide>

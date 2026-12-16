@@ -1,0 +1,24 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='¿Qué tiempo hará mañana en <span class="accent">Santiago?</span>'>
+  <div class="grid-2">
+    <div class="card" data-step="1">
+      <div class="label">Asistente</div>
+      <p>No tengo acceso a datos actuales. Mi conocimiento llega hasta mi fecha de corte.</p>
+    </div>
+    <div class="card hi" data-step="2">
+      <div class="label">Agente</div>
+      <ol class="list">
+        <li data-step="3">Busca en la web el pronóstico para mañana.</li>
+        <li data-step="4">Lee la página y extrae el dato.</li>
+        <li data-step="5">Responde y cita la fuente.</li>
+      </ol>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Pregunten: ¿qué responde un asistente sobre el clima de mañana? Sin acceso, dice que no lo sabe; o inventa algo plausible.</p>
+    <p>El agente cambia el proceso: busca, lee y responde con la fuente. Transición: ¿cómo se conecta el modelo con la búsqueda? Con mensajes.</p>
+  </Fragment>
+</Slide>

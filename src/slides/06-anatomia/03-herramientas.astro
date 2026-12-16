@@ -1,0 +1,44 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+
+const schema = [
+  '{',
+  '  "name": "read_file",',
+  '  "description": "Lee un archivo del repo.",',
+  '  "input_schema": {',
+  '    "type": "object",',
+  '    "properties": {',
+  '      "ruta": { "type": "string" }',
+  '    },',
+  '    "required": ["ruta"]',
+  '  }',
+  '}',
+].join('\n');
+---
+
+<Slide title='Herramientas: el modelo <span class="accent">pide</span>'>
+  <div class="grid-2">
+    <div class="stack">
+      <p class="label">Herramientas (tools) típicas</p>
+      <ul class="list">
+        <li>Leer archivos</li>
+        <li>Escribir archivos</li>
+        <li>Editar un fragmento de código</li>
+        <li>Ejecutar comandos en la terminal</li>
+        <li>Buscar texto en el repo</li>
+        <li>Buscar en la web</li>
+      </ul>
+      <div class="callout" data-step="1">El modelo solo ve nombre, descripción y parámetros. El arnés ejecuta.</div>
+    </div>
+    <Window title="definición de herramienta" code={schema} lang="json" />
+  </div>
+  <Fragment slot="notes">
+    <p>Las herramientas son lo que el agente puede pedir: leer, escribir, editar, ejecutar, buscar. Muestren la definición: nombre, descripción y parámetros. El modelo solo ve eso, nunca el código de la función.</p>
+    <p>Cuando el modelo quiere usar una, responde con el nombre y los argumentos, y el arnés la ejecuta. Ojo con el término: un producto como ChatGPT o Copilot no es una herramienta. Transición: esas herramientas pueden venir de servidores externos, y ahí entra MCP. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .stack { display: flex; flex-direction: column; gap: 36px; }
+</style>

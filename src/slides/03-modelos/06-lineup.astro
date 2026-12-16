@@ -1,0 +1,28 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Lineup <span class="accent">dic-2026</span>'>
+  <table class="t lineup">
+    <thead>
+      <tr><th>Laboratorio</th><th>Rápido</th><th>General</th><th>Razonamiento</th></tr>
+    </thead>
+    <tbody>
+      <tr data-step="1"><td>Anthropic</td><td>Haiku 5.5</td><td>Sonnet 5.5</td><td>Opus 5.5 <span class="muted">· frontera: Fable 5.2</span></td></tr>
+      <tr data-step="2"><td>OpenAI</td><td>GPT-6 Luna</td><td>GPT-6.2 Sol</td><td>GPT-6.3 Astra</td></tr>
+      <tr data-step="3"><td>Google</td><td>Gemini 4 Hydrogen</td><td>Gemini 4 Neon</td><td>Gemini 4 Carbon</td></tr>
+      <tr data-step="4"><td>DeepSeek</td><td>deepseek-flash</td><td class="muted">—</td><td>DeepSeek V4-Pro</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" data-step="5">Los nombres cambian. Las tres velocidades se mantienen.</div>
+  <p class="small muted">Verificado al 16-dic-2026. Cambia en semanas. — = sin modelo general en la lista verificada.</p>
+  <Fragment slot="notes">
+    <p>Leer la tabla por filas: cada laboratorio tiene modelo rápido y de razonamiento. DeepSeek no tiene general en la lista verificada. Tiempo aprox. 1 min.</p>
+    <p>Insistir: los nombres cambian en meses, las tres velocidades no. Si aparece un nombre nuevo, pregunten en qué columna cae.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .lineup { font-size: 32px; }
+  .lineup td, .lineup th { padding-top: 22px; padding-bottom: 22px; }
+</style>

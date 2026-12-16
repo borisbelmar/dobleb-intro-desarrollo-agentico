@@ -1,0 +1,13 @@
+---
+import Slide from '../../components/Slide.astro';
+import TempSampler from '../../components/TempSampler.astro';
+---
+
+<Slide title='La temperatura controla el <span class="accent">riesgo</span>'>
+  <div class="lead">Para «El cielo es ___» el modelo reparte probabilidad y elige una.</div>
+  <TempSampler />
+  <Fragment slot="notes">
+    <p>Pregunten qué palabra sigue a «El cielo es». Muestren las barras con temperatura 1.0: azul domina, pero no es seguro. Las probabilidades son ilustrativas, no medidas.</p>
+    <p>Pulsen 0.2 y casi siempre sale azul; suban a 1.5 y aparecen palabras raras. Generar 10 muestra lo que el modelo podría escribir. Transición: la temperatura se combina con el prompt, así que veamos cómo escribir uno bueno. Tiempo: 2 min.</p>
+  </Fragment>
+</Slide>

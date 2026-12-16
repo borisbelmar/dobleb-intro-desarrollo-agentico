@@ -1,0 +1,41 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Quién te da el modelo, <span class="accent">y cómo lo pagas</span>'>
+  <div class="bloque">
+    <div class="label">¿De quién es el modelo?</div>
+    <div class="grid-2">
+      <div class="card" data-step="1">
+        <h3>Laboratorio</h3>
+        <p>Entrena sus propios modelos. Anthropic, Google, OpenAI y DeepSeek.</p>
+      </div>
+      <div class="card" data-step="2">
+        <h3>Agregador</h3>
+        <p>Un enchufe para muchos modelos. OpenRouter da una API y cientos de modelos. Sin recargo sobre el precio del modelo; al comprar créditos cobra 5.5%.</p>
+      </div>
+    </div>
+  </div>
+  <div class="bloque">
+    <div class="label">¿Cómo lo pagas?</div>
+    <div class="grid-2">
+      <div class="card" data-step="3">
+        <h3>Suscripción</h3>
+        <p>Tarifa plana mensual. Usas la app del servicio. Para uso personal.</p>
+      </div>
+      <div class="card" data-step="4">
+        <h3>API</h3>
+        <p>Pagas por token. Para programar, integrar o automatizar.</p>
+      </div>
+    </div>
+  </div>
+  <p class="small muted">Precios verificados al 16-dic-2026.</p>
+  <Fragment slot="notes">
+    <p>Dos preguntas distintas. ¿De quién es el modelo? El laboratorio lo entrena; el agregador da acceso a modelos de varios laboratorios con una sola cuenta y una sola API. Tiempo aprox. 1.5 min.</p>
+    <p>¿Cómo lo pagan? La suscripción es tarifa plana para usar la app; la API cobra por token y sirve para programar. Transición: el lineup de diciembre.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .bloque { display: flex; flex-direction: column; gap: 18px; }
+</style>

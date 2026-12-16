@@ -1,0 +1,55 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+
+const snippet = `cuerpo = [(10, 10)]
+# … 80 líneas más`;
+---
+
+<Slide title='Mismo pedido, <span class="accent">dos épocas</span>'>
+  <p class="lead">Pedido: <code>Crea el juego Snake en Python</code></p>
+  <div class="cols">
+    <div>
+      <div class="label">2022 · chat</div>
+      <Window title="chat">
+        <div class="chat">
+          <div class="msg user">Crea el juego Snake en Python</div>
+          <div class="msg ai">
+            Aquí tienes el código. Cópialo en un archivo.
+            <pre class="code">{snippet}</pre>
+          </div>
+        </div>
+      </Window>
+    </div>
+    <div data-step="1">
+      <div class="label">2026 · agente en terminal</div>
+      <Window title="terminal">
+        <div class="out">▸ crea snake.py</div>
+        <div class="prompt">python snake.py</div>
+        <div class="err">IndexError: list index out of range</div>
+        <div class="out">  snake.py, línea 41: cuerpo[-1]</div>
+        <div class="out">▸ corrige la lógica y vuelve a correr</div>
+        <div class="prompt">python snake.py</div>
+        <div class="ok">Partida terminada. Puntaje: 7</div>
+      </Window>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Pregunten quién usó un chat para programar. Muestren la izquierda: el modelo devolvía código y ustedes lo copiaban, lo corrían y lo arreglaban.</p>
+    <p>Al revelar la derecha, un agente hace el mismo ciclo solo: crea el archivo, lo ejecuta, ve el error y corrige. Esa diferencia es el tema de la clase. Tiempo: 1.5 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .cols .label { margin-bottom: 16px; }
+  .code {
+    font: 400 26px/1.45 var(--mono);
+    color: var(--fg);
+    background: var(--bg);
+    padding: 16px 18px;
+    border-radius: 6px;
+    margin-top: 14px;
+    overflow: hidden;
+  }
+</style>

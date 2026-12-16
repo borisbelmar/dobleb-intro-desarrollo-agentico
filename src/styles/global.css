@@ -1,0 +1,254 @@
+/* Tokens copiados de dobleb.cl (DESIGN.md §3–4). No hard-codear hex fuera de :root. */
+:root {
+  --bg: #0d1117;
+  --bg-elev: #0f1620;
+  --fg: #e6edf3;
+  --muted: #7d8590;
+  --muted-2: #4d5560;
+  --accent: #5eff8a;
+  --accent-dim: #5eff8a22;
+  --accent-glow: #5eff8a55;
+  --border: #21262d;
+  --danger: #ff5f56;
+  --warn: #ffbd2e;
+  --warn-dim: #ffbd2e22;
+  --danger-dim: #ff5f5622;
+  --tok-alt: #ffffff12;
+
+  --sans: var(--font-inter), system-ui, sans-serif;
+  --mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Shiki (theme: css-variables) en la paleta del sitio */
+  --astro-code-background: transparent;
+  --astro-code-foreground: #c9d1d9;
+  --astro-code-token-comment: var(--muted);
+  --astro-code-token-keyword: #ff7b95;
+  --astro-code-token-string: var(--accent);
+  --astro-code-token-string-expression: var(--accent);
+  --astro-code-token-constant: #7aa2f7;
+  --astro-code-token-parameter: #e6edf3;
+  --astro-code-token-function: #7aa2f7;
+  --astro-code-token-punctuation: var(--muted);
+  --astro-code-token-link: var(--accent);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Grilla ambiental del sitio. Sin scanlines/flicker: la compresión de video las vuelve ruido. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1200px 600px at 15% 10%, rgba(94, 255, 138, 0.04), transparent 60%),
+    radial-gradient(800px 500px at 85% 90%, rgba(94, 255, 138, 0.03), transparent 60%),
+    linear-gradient(rgba(94, 255, 138, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 255, 138, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  pointer-events: none;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-glow); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ============ Escenario 1920×1080 escalado ============ */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  overflow: hidden;
+}
+
+.statusbar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--border);
+  font: 400 20px/1 var(--mono);
+  color: var(--muted);
+  z-index: 2;
+}
+.statusbar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); animation: pulse 2s infinite; }
+.statusbar .brand { color: var(--fg); }
+.statusbar .brand b { color: var(--accent); font-weight: 400; }
+.statusbar .sep { color: var(--muted-2); }
+.statusbar .spacer { flex: 1; }
+
+.progress { position: absolute; inset: auto 0 0 0; height: 4px; background: var(--border); z-index: 2; }
+.progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+
+/* ============ Slide ============ */
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 150px 140px 90px;
+  display: none;
+}
+.slide.active { display: block; }
+.slide::before {
+  content: attr(data-kicker);
+  position: absolute;
+  top: 88px;
+  left: 140px;
+  font: 500 22px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.slide:has(.slide-inner.cover)::before { display: none; }
+
+.slide-inner { height: 100%; display: flex; flex-direction: column; gap: 44px; }
+.slide-inner.center { justify-content: center; }
+.slide-inner.cover { justify-content: center; gap: 36px; }
+.slide-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 36px; }
+.slide-inner.center .slide-body { flex: none; }
+
+.notes { display: none; }
+
+/* ============ Tipografía ============ */
+.slide h1 { font: 300 120px/1.04 var(--sans); letter-spacing: -0.035em; }
+.slide h2 { font: 300 68px/1.1 var(--sans); letter-spacing: -0.025em; max-width: 1600px; }
+.slide h3 { font: 500 38px/1.2 var(--sans); letter-spacing: -0.01em; }
+.slide h1 .accent, .slide h2 .accent { color: var(--accent); }
+.slide p, .slide li { font-size: 34px; line-height: 1.4; }
+.slide strong { font-weight: 600; color: var(--fg); }
+.slide code { font-family: var(--mono); font-size: 0.88em; color: var(--accent); background: var(--accent-dim); padding: 0.05em 0.3em; border-radius: 4px; }
+.slide pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+.lead { font-size: 44px !important; font-weight: 300; line-height: 1.35 !important; max-width: 1500px; }
+/* Prefijo .slide: estas clases deben ganarle a `.slide p` cuando se usan en un <p>. */
+.slide .statement { font: 300 84px/1.15 var(--sans); letter-spacing: -0.03em; max-width: 1550px; }
+.statement .accent, .lead .accent { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 28px !important; }
+.mono { font-family: var(--mono); }
+.accent { color: var(--accent); }
+.warn { color: var(--warn); }
+.danger { color: var(--danger); }
+.slide .label { font: 500 22px/1.2 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.slide .big { font: 300 150px/1 var(--sans); letter-spacing: -0.04em; color: var(--accent); }
+
+ul.list { list-style: none; display: grid; gap: 22px; }
+ul.list li { padding-left: 44px; position: relative; }
+ul.list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+ol.list { list-style: none; display: grid; gap: 22px; counter-reset: n; }
+ol.list li { counter-increment: n; padding-left: 72px; position: relative; }
+ol.list li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; color: var(--accent); font: 500 28px/1.5 var(--mono); }
+
+/* ============ Layout ============ */
+.row { display: flex; gap: 40px; align-items: center; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.fill { flex: 1; min-height: 0; }
+
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card p, .card li { font-size: 28px; color: var(--muted); }
+.card.hi { border-color: var(--accent); background: var(--accent-dim); }
+.card.hi p { color: var(--fg); }
+.card.warn { border-color: var(--warn); background: var(--warn-dim); }
+.card.danger { border-color: var(--danger); background: var(--danger-dim); }
+
+.tag { display: inline-block; font: 500 22px/1 var(--mono); padding: 9px 16px; border-radius: 20px; color: var(--accent); background: var(--accent-dim); white-space: nowrap; }
+.tag.muted { color: var(--muted); background: var(--tok-alt); }
+.tag.warn { color: var(--warn); background: var(--warn-dim); }
+
+.slide .callout { border-left: 3px solid var(--accent); background: var(--accent-dim); padding: 24px 32px; font-size: 32px; line-height: 1.4; }
+.callout::before { content: '// '; color: var(--accent); font-family: var(--mono); }
+.callout.warn { border-color: var(--warn); background: var(--warn-dim); }
+.callout.warn::before { color: var(--warn); }
+
+table.t { border-collapse: collapse; width: 100%; font-size: 28px; }
+table.t th { font: 500 20px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 20px 16px 0; border-bottom: 1px solid var(--border); }
+table.t td { padding: 16px 20px 16px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.t td.mono, table.t td code { font-size: 24px; }
+table.t tr.hi td { color: var(--accent); }
+
+/* Flujo de nodos: <div class="flow"><div class="node">…</div><span class="arrow">→</span>…</div> */
+.flow { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.node { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 22px 28px; font-size: 28px; }
+.node.hi { border-color: var(--accent); background: var(--accent-dim); }
+.arrow { font: 400 40px/1 var(--mono); color: var(--accent); }
+
+/* Tokens: <div class="toks"><span>Des</span><span>arrollo</span>…</div> */
+.toks { display: flex; flex-wrap: wrap; gap: 6px; font: 400 40px/1.3 var(--mono); }
+.toks span { padding: 4px 6px; border-radius: 4px; background: var(--accent-dim); white-space: pre; }
+.toks span:nth-child(even) { background: var(--tok-alt); }
+
+/* Ventana estilo macOS (componente Window) */
+.win { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.win-bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); font: 400 20px/1 var(--mono); color: var(--muted); }
+.win-bar i { width: 14px; height: 14px; border-radius: 50%; background: var(--danger); }
+.win-bar i:nth-child(2) { background: var(--warn); }
+.win-bar i:nth-child(3) { background: var(--accent); }
+.win-bar span { margin-left: 12px; }
+.win-body { padding: 26px 32px; font: 400 26px/1.5 var(--mono); overflow: hidden; }
+.win-body pre { white-space: pre-wrap; font: inherit; }
+.win-body .prompt::before { content: '$ '; color: var(--accent); }
+.win-body .out { color: var(--muted); }
+.win-body .ok { color: var(--accent); }
+.win-body .err { color: var(--danger); }
+.win-body .hl { background: var(--danger-dim); outline: 2px solid var(--danger); border-radius: 4px; }
+
+/* Chat: <div class="chat"><div class="msg sys">…</div><div class="msg user">…</div><div class="msg ai">…</div></div> */
+.chat { display: flex; flex-direction: column; gap: 18px; }
+.msg { max-width: 80%; padding: 18px 26px; border-radius: 8px; font-size: 28px; line-height: 1.4; border: 1px solid var(--border); background: var(--bg-elev); }
+.msg::before { display: block; font: 500 18px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.msg.user { align-self: flex-end; background: var(--tok-alt); }
+.msg.user::before { content: 'usuario'; }
+.msg.ai { align-self: flex-start; }
+.msg.ai::before { content: 'modelo'; color: var(--accent); }
+.msg.sys { align-self: stretch; max-width: none; border-style: dashed; color: var(--muted); }
+.msg.sys::before { content: 'system prompt'; color: var(--warn); }
+.msg.tool { align-self: flex-start; font-family: var(--mono); font-size: 24px; border-color: var(--warn); }
+.msg.tool::before { content: 'herramienta'; color: var(--warn); }
+
+/* ============ Pasos (fragments) ============ */
+/* data-step="n": aparece en el paso n. data-step-out="n": desaparece en el paso n. */
+.slide [data-step] { opacity: 0; transform: translateY(10px); transition: opacity 0.35s, transform 0.35s; }
+.slide [data-step].on { opacity: 1; transform: none; }
+.slide [data-step-out].off { display: none; }
+
+/* ============ Efectos (solo portada y cierre) ============ */
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes decode-in { to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes rgb-idle {
+  0%, 92%, 100% { text-shadow: 0 0 0 transparent; }
+  93% { text-shadow: -1.5px 0 var(--accent), 1.5px 0 #ff5cf644; }
+  94% { text-shadow: 2px 0 var(--accent), -2px 0 #ff5cf644; }
+  95% { text-shadow: -1px 0 var(--accent), 1px 0 #ff5cf644; }
+}
+.decode .ch { display: inline-block; white-space: pre; opacity: 0; transform: translateY(4px); filter: blur(2px); animation: decode-in 0.6s forwards; }
+.rgb-idle { animation: rgb-idle 6s infinite; }
+.cursor::after { content: '▋'; color: var(--accent); animation: blink 1s steps(1) infinite; margin-left: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .decode .ch { animation-duration: 0s; }
+  .rgb-idle, .statusbar .dot { animation: none; }
+}

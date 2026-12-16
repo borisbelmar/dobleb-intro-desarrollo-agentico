@@ -1,0 +1,30 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='IA clásica vs <span class="accent">generativa</span>'>
+  <div class="grid-2">
+    <div class="card">
+      <div class="label">IA clásica · clasificar</div>
+      <h3>¿Este correo es spam?</h3>
+      <p>Elige una etiqueta de una lista fija.</p>
+      <div class="row">
+        <span class="tag muted">sí</span>
+        <span class="tag muted">no</span>
+      </div>
+    </div>
+    <div class="card hi">
+      <div class="label">IA generativa · generar</div>
+      <h3>Escribe el correo para pedir revisión de nota.</h3>
+      <p>Produce texto nuevo que no existía antes de pedirlo.</p>
+      <div class="row">
+        <span class="tag">texto nuevo</span>
+      </div>
+    </div>
+  </div>
+  <div class="callout">IA generativa: produce contenido nuevo, no solo una etiqueta.</div>
+  <Fragment slot="notes">
+    <p>Pregunten al curso: ¿qué hace un filtro de spam? Elige entre etiquetas fijas, eso es clasificar.</p>
+    <p>Ahora pidan un correo para solicitar revisión de nota: no existía antes de pedirlo. Eso es IA generativa. Transición: ¿cómo produce texto un modelo? Tiempo: 1 min.</p>
+  </Fragment>
+</Slide>

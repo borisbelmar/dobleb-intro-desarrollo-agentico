@@ -1,0 +1,35 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+---
+
+<Slide title='Encuentra la <span class="accent">alucinación</span>'>
+  <p class="lead">Escriban en el chat el número de la línea inventada.</p>
+  <Window title="promedio.py">
+    <div class="src">
+      <div class="l"><span class="n">1</span><span class="c"><span class="kw">import</span> statistics</span></div>
+      <div class="l"><span class="n">2</span></div>
+      <div class="l"><span class="n">3</span><span class="c">notas = [5.0, 6.0, 4.0]</span></div>
+      <div class="l"><span class="n">4</span><span class="c">pesos = [0.3, 0.3, 0.4]</span></div>
+      <div class="l"><span class="n">5</span></div>
+      <div class="l"><span class="n">6</span><span class="c"><span class="kw">def</span> <span class="fn">promedio</span>(notas, pesos):</span></div>
+      <div class="l hl" data-step="1"><span class="n">7</span><span class="c">    <span class="kw">return</span> statistics.weighted_average(notas, pesos)</span></div>
+      <div class="l"><span class="n">8</span><span class="c">print(round(promedio(notas, pesos), 1))</span></div>
+    </div>
+  </Window>
+  <p class="callout warn" data-step="1">No existe <code>weighted_average</code>. Usa <code>statistics.fmean(notas, weights=pesos)</code> (3.11+).</p>
+  <Fragment slot="notes">
+    <p>Dejen 30 segundos en silencio y luego que escriban el número en el chat. La línea 7 es la inventada: <code>statistics</code> no tiene <code>weighted_average</code>, y Python responde con AttributeError.</p>
+    <p>Esa es la alucinación: plausible y falsa, dicha con la misma seguridad que una verdadera. La corrección aparece en el callout: <code>statistics.fmean</code> con <code>weights</code>, desde Python 3.11.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .src .l { display: grid; grid-template-columns: 56px 1fr; }
+  .src .n { color: var(--muted-2); text-align: right; padding-right: 28px; user-select: none; }
+  .src .c { white-space: pre; }
+  .src .kw { color: var(--astro-code-token-keyword); }
+  .src .fn { color: var(--astro-code-token-function); }
+  .src .hl[data-step] { opacity: 1; transform: none; margin: 0 -32px; padding: 0 32px; background: none; outline: none; transition: background 0.35s; }
+  .src .hl[data-step].on { background: var(--danger-dim); outline: 2px solid var(--danger); border-radius: 4px; }
+</style>

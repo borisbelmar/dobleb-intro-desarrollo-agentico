@@ -1,0 +1,38 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Ingeniería de <span class="accent">arneses</span>'>
+  <p class="lead">Ingeniería de arneses (harness engineering): ajustar el arnés para que el modelo rinda en tu trabajo.</p>
+  <div class="grid-3">
+    <div class="card">
+      <h3>AGENTS.md</h3>
+      <p>Reglas del proyecto, versionadas con el código.</p>
+    </div>
+    <div class="card">
+      <h3>Skills</h3>
+      <p>Runbooks que se invocan siempre igual.</p>
+    </div>
+    <div class="card">
+      <h3>Servidores MCP</h3>
+      <p>Conectan el agente con GitHub, bases de datos o el navegador.</p>
+    </div>
+    <div class="card">
+      <h3>Hooks</h3>
+      <p>Scripts que corren antes o después de una acción. Ej: correr tests al editar.</p>
+    </div>
+    <div class="card">
+      <h3>Modelo por tarea</h3>
+      <p>Rápido para buscar. Razonamiento para diseñar.</p>
+    </div>
+    <div class="card">
+      <h3>Permisos</h3>
+      <p>Qué puede hacer sin preguntar.</p>
+    </div>
+  </div>
+
+  <Fragment slot="notes">
+    <p>Ingeniería de arneses es configurar lo que rodea al modelo para tu trabajo. Recorran las seis piezas rápido.</p>
+    <p>Destaquen los hooks: un script que corre los tests cada vez que se edita un archivo es verificación automática. Modelo por tarea: rápido para buscar, razonamiento para diseñar. Tiempo: 2 min.</p>
+  </Fragment>
+</Slide>

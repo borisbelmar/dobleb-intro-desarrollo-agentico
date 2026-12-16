@@ -1,0 +1,57 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const precios = [
+  { modelo: 'Haiku 5.5', nota: '', tipo: 'rápido', entrada: '$0.10', salida: '$0.50' },
+  { modelo: 'GPT-6 Luna', nota: '', tipo: 'rápido', entrada: '$0.10', salida: '$0.50' },
+  { modelo: 'Gemini 4 Hydrogen', nota: 'gratis en free tier', tipo: 'rápido', entrada: '$1.50', salida: '$7.50' },
+  { modelo: 'deepseek-flash', nota: 'off-peak', tipo: 'rápido', entrada: '$0.15', salida: '$0.60' },
+  { modelo: 'Sonnet 5.5', nota: '', tipo: 'uso general', entrada: '$2.00', salida: '$10.00' },
+  { modelo: 'Opus 5.5', nota: '', tipo: 'razonamiento', entrada: '$4.00', salida: '$20.00' },
+  { modelo: 'GPT-6.3 Astra', nota: '', tipo: 'razonamiento', entrada: '$8.00', salida: '$40.00' },
+];
+---
+
+<Slide title='Costo, latencia y <span class="accent">calidad</span>'>
+  <div class="cols">
+    <div>
+      <svg class="tri" viewBox="0 0 500 420" role="img" aria-label="Triángulo: calidad arriba, costo y latencia abajo">
+        <polygon points="250,44 40,370 460,370" />
+        <text x="250" y="32" text-anchor="middle">Calidad</text>
+        <text x="40" y="412" text-anchor="start">Costo</text>
+        <text x="460" y="412" text-anchor="end">Latencia</text>
+      </svg>
+      <p class="small muted">Subir una punta suele empeorar otra.</p>
+    </div>
+    <div>
+      <table class="t">
+        <thead>
+          <tr><th>Modelo</th><th>Tipo</th><th>Entrada</th><th>Salida</th></tr>
+        </thead>
+        <tbody>
+          {precios.map((p) => (
+            <tr>
+              <td>{p.modelo}{p.nota && <span class="muted small"> · {p.nota}</span>}</td>
+              <td>{p.tipo}</td>
+              <td class="mono">{p.entrada}</td>
+              <td class="mono">{p.salida}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="small muted">USD por millón de tokens. Verificado al 16-dic-2026. Cambia en semanas.</p>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Dibujar el triángulo: calidad arriba, costo y latencia abajo. Subir una punta suele empeorar otra. Tiempo aprox. 2 min.</p>
+    <p>Comparar Haiku 5.5 contra Opus 5.5, y GPT-6 Luna contra GPT-6.3 Astra: la diferencia está en la tabla. GPT-6.3 Astra se lanzó el 11-dic-2026. Revisen la página oficial antes de presupuestar, porque los precios cambian en semanas.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .cols { display: grid; grid-template-columns: 500px 1fr; gap: 64px; align-items: center; }
+  .tri { width: 100%; height: auto; display: block; }
+  .tri polygon { fill: none; stroke: var(--accent); stroke-width: 3; stroke-opacity: 0.55; }
+  .tri text { font: 500 30px var(--sans); fill: var(--fg); }
+  td { padding: 12px 18px 12px 0; }
+</style>

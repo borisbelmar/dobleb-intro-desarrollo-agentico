@@ -1,0 +1,31 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+---
+
+<Slide title='Un acertijo y <span class="accent">dos velocidades</span>'>
+  <p class="lead">Un cuaderno y un lápiz cuestan $1.100. El cuaderno cuesta $1.000 más que el lápiz. ¿Cuánto cuesta el lápiz?</p>
+  <div class="grid-2">
+    <div data-step="1">
+      <Window title="modelo rápido">
+        <div class="err">El lápiz cuesta $100.</div>
+        <div class="out">Si el lápiz vale $100, el cuaderno vale $1.100. Total: $1.200, no $1.100.</div>
+      </Window>
+    </div>
+    <div data-step="2">
+      <Window title="modelo de razonamiento">
+        <div class="out">pensamiento (resumido)</div>
+        <div class="out">l = precio del lápiz</div>
+        <div class="out">cuaderno = l + 1.000</div>
+        <div class="out">l + (l + 1.000) = 1.100</div>
+        <div class="out">2l = 100, entonces l = 50</div>
+        <div class="ok">Respuesta: el lápiz cuesta $50.</div>
+      </Window>
+    </div>
+  </div>
+  <div class="callout" data-step="3">Razonar cuesta tokens y tiempo. Úsalo cuando el problema lo merece.</div>
+  <Fragment slot="notes">
+    <p>Preguntar primero: ¿cuánto cuesta el lápiz? La mayoría suele responder 100. Pulsación 1: el modelo rápido responde lo mismo, sin comprobar.</p>
+    <p>Pulsación 2: el de razonamiento plantea la ecuación antes de contestar. Lo que ven es un resumen ilustrativo, no el razonamiento completo. Tiempo aprox. 2 min.</p>
+  </Fragment>
+</Slide>

@@ -1,0 +1,54 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const partes = [
+  { nombre: 'System prompt', desc: 'Reglas del asistente, en cada llamada', pct: 6, cls: 's-sys' },
+  { nombre: 'Instrucciones', desc: 'AGENTS.md: reglas del proyecto', pct: 10, cls: 's-agents' },
+  { nombre: 'Herramientas y skills', desc: 'Nombre y descripción de cada una', pct: 12, cls: 's-tools' },
+  { nombre: 'Historial', desc: 'Todos los mensajes anteriores', pct: 32, cls: 's-hist' },
+  { nombre: 'Archivos leídos', desc: 'Cada archivo que el agente abrió', pct: 24, cls: 's-files' },
+  { nombre: 'Resultados de herramientas', desc: 'Salida de comandos, búsquedas y tests', pct: 16, cls: 's-res' },
+];
+---
+
+<Slide title='La ventana es una <span class="accent">mesa</span>'>
+  <p class="lead">La ventana de contexto (context window) no es un disco duro. Lo que no está sobre la mesa, el modelo no lo ve.</p>
+  <div class="s-bar">
+    {partes.map((p) => <div class:list={['s-seg', p.cls]} style={`width:${p.pct}%`}></div>)}
+  </div>
+  <ul class="s-legend">
+    {
+      partes.map((p) => (
+        <li>
+          <span class:list={['s-sw', p.cls]}></span>
+          <span>
+            <strong>{p.nombre}</strong>
+            <br />
+            {p.desc}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="callout">Todo se paga en tokens, en cada turno. Proporciones ilustrativas.</div>
+
+  <style>
+    .s-bar { display: flex; height: 120px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .s-seg { flex: none; height: 100%; box-shadow: inset -2px 0 0 var(--bg); }
+    .s-legend { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 36px; }
+    .s-legend li { display: flex; gap: 20px; align-items: flex-start; font-size: 28px; line-height: 1.35; color: var(--muted); }
+    .s-legend strong { color: var(--fg); font-weight: 500; }
+    .s-sw { flex: none; width: 22px; height: 22px; border-radius: 4px; margin-top: 4px; }
+    .s-sys { background: var(--warn); }
+    .s-agents { background: var(--accent); }
+    .s-tools { background: var(--accent-glow); }
+    .s-hist { background: var(--muted); }
+    .s-files { background: var(--muted-2); }
+    .s-res { background: var(--danger); }
+  </style>
+
+  <Fragment slot="notes">
+    <p>Pregunten al curso qué ocupa más espacio en un chat de una hora. Muestren la barra: la ventana es la mesa de trabajo, no el disco duro. Lo que no está sobre la mesa, el modelo no lo ve.</p>
+    <p>Tiempo: 2 min. Transición: ¿qué pasa cuando la mesa se llena?</p>
+  </Fragment>
+</Slide>

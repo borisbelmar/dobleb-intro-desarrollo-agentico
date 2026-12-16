@@ -1,0 +1,26 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+---
+
+<Slide title='El bucle: <span class="accent">pensar, actuar, observar</span>'>
+  <div class="flow">
+    <div class="node">Pensar: ¿qué falla?</div>
+    <span class="arrow">→</span>
+    <div class="node hi">Actuar: correr pytest</div>
+    <span class="arrow">→</span>
+    <div class="node">Observar: leer el error</div>
+  </div>
+  <Window title="terminal · notas">
+    <div class="prompt" data-step="1">pytest -q</div>
+    <div class="err" data-step="2">FAILED test_notas.py::test_redondeo - assert 3.95 == 4.0</div>
+    <div class="out" data-step="3"># promedio([3.9, 4.0], [0.5, 0.5]) devuelve 3.95 sin redondear</div>
+    <div class="out" data-step="4"># corrige: Decimal(str(x)).quantize(Decimal("0.1"), ROUND_HALF_UP)</div>
+    <div class="prompt" data-step="5">pytest -q</div>
+    <div class="ok" data-step="6">4 passed</div>
+  </Window>
+  <Fragment slot="notes">
+    <p>Sigan la terminal línea por línea. El agente corre los tests, falla con 3.95 en vez de 4.0, lee el error, corrige con Decimal y ROUND_HALF_UP y vuelve a correr. El bucle termina con verificación, no con la confianza del modelo.</p>
+    <p>Dato para el curso: el round() de Python redondea al par, así que round(3.25, 1) da 3.2. Para notas usamos ROUND_HALF_UP. Transición: ahora ustedes deciden si esto es asistente o agente.</p>
+  </Fragment>
+</Slide>

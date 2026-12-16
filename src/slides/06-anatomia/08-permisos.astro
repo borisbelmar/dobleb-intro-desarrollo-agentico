@@ -1,0 +1,32 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Permisos: <span class="accent">de a poco</span>'>
+  <div class="grid-2">
+    <ol class="list">
+      <li data-step="1"><strong>Preguntar siempre.</strong> Cada cambio y cada comando pasan por ti.</li>
+      <li data-step="2"><strong>Editar sin preguntar.</strong> Cambia archivos del repo. Los comandos siguen preguntando.</li>
+      <li data-step="3"><strong>Ejecutar sin preguntar.</strong> Corre comandos solo. Un error sale caro.</li>
+    </ol>
+    <div class="stack">
+      <div class="card danger" data-step="4">
+        <h3><code>rm -rf</code></h3>
+        <p>Borra carpetas enteras. No hay deshacer.</p>
+      </div>
+      <div class="card danger" data-step="4">
+        <h3>Subir secretos</h3>
+        <p>Un <code>.env</code> o una clave en git queda en el historial.</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout">Empieza preguntando. Abre permisos a medida que confías.</div>
+  <Fragment slot="notes">
+    <p>Permisos define qué hace el agente sin preguntar. Hay tres niveles: preguntar siempre, editar archivos sin preguntar, ejecutar comandos sin preguntar. Empiecen siempre por el primero.</p>
+    <p>Lo que sale mal: un rm -rf sobre la carpeta equivocada, o un .env subido a git. Esto es permisos, no toda la seguridad: la inyección de instrucciones la vemos en arneses. Transición: veamos qué cambia con y sin instrucciones del proyecto. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .stack { display: flex; flex-direction: column; gap: 36px; }
+</style>

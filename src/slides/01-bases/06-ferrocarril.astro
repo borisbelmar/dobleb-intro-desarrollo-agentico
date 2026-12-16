@@ -1,0 +1,33 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const pregunta = ['¿Cu', 'ánt', 'as', ' r', ' tiene', ' fer', 'roc', 'arr', 'il', '?'];
+const ferro = ['fer', 'roc', 'arr', 'il'];
+---
+
+<Slide title='¿Cuántas r tiene <span class="accent">ferrocarril</span>?'>
+  <div class="block">
+    <div class="label">Lo que lee el modelo · 10 tokens</div>
+    <div class="toks">{pregunta.map((t) => <span>{t}</span>)}</div>
+  </div>
+  <div class="block">
+    <div class="label">ferrocarril · 4 tokens</div>
+    <div class="toks">{ferro.map((t) => <span>{t}</span>)}</div>
+  </div>
+  <div class="callout" data-step="1">Contar letras exige verlas. El modelo ve trozos.</div>
+  <div class="card hi">
+    <h3>Pruébalo ahora (2 min)</h3>
+    <ul class="list">
+      <li>Abre <a href="https://duck.ai">https://duck.ai</a> sin cuenta y pregúntale cuántas r tiene ferrocarril.</li>
+      <li>Abre <a href="https://developers.openai.com/api/docs/tokenizer">https://developers.openai.com/api/docs/tokenizer</a> y pega una frase.</li>
+    </ul>
+  </div>
+  <Fragment slot="notes">
+    <p>Pregunten cuántas r tiene ferrocarril antes de mostrar los tokens. La respuesta correcta es 4. Muestren que el modelo ve fer, roc, arr, il: trozos, no letras.</p>
+    <p>Den dos minutos para el bloque Pruébalo ahora: duck.ai sin cuenta, y el tokenizador de OpenAI con una frase cualquiera. Transición: el modelo elige el siguiente trozo con probabilidad. Tiempo: 3 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .block { display: flex; flex-direction: column; gap: 16px; }
+</style>

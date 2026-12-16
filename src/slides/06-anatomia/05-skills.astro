@@ -1,0 +1,43 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+
+const skill = [
+  '---',
+  'name: crear-test',
+  'description: Crea tests de notas y redondeo.',
+  '---',
+  '',
+  '# Crear test de notas',
+  '',
+  '1. Lee `notas.py` y la firma de la función.',
+  '2. Agrega borde: 3.95, 4.0 y nota 8.0.',
+  '3. Corre `pytest -q`. Todo debe pasar.',
+  '4. Resume en una línea qué cubre el test.',
+].join('\n');
+---
+
+<Slide title='Skill: un <span class="accent">runbook</span>'>
+  <div class="grid-2">
+    <Window title="crear-test/SKILL.md" code={skill} lang="markdown" />
+    <div class="stack">
+      <div class="card" data-step="1">
+        <h3>Siempre en contexto</h3>
+        <p>Solo <code>name</code> y <code>description</code>. El agente sabe que la skill existe.</p>
+      </div>
+      <div class="card hi" data-step="2">
+        <h3>Al invocarla</h3>
+        <p>Se carga el cuerpo: los pasos del runbook. Escrito una vez, invocado siempre igual.</p>
+      </div>
+      <p class="small muted">Formato abierto: <a href="https://agentskills.io">https://agentskills.io</a></p>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Una skill es un runbook: un procedimiento que se escribe una vez y se invoca siempre igual. Miren el archivo: frontmatter con name y description, y debajo los pasos.</p>
+    <p>Mientras no se usa, el agente tiene en contexto solo el nombre y la descripción. Cuando la invoca, carga el cuerpo. Eso es carga progresiva: no llena el contexto con instrucciones que no necesita. Pregunten: ¿qué procedimiento de su carrera merecería un runbook? Transición: y cuando el agente necesita un dato que no tiene, va a buscarlo: RAG. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .stack { display: flex; flex-direction: column; gap: 36px; }
+</style>

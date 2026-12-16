@@ -1,0 +1,26 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='El pasante <span class="accent">y sus piezas</span>'>
+  <p class="lead">Un agente se arma como un pasante que llega a la empresa.</p>
+  <table class="t">
+    <thead>
+      <tr><th>Pieza del agente</th><th>Equivalente en la empresa</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>AGENTS.md</code> (instrucciones)</td><td>Manual de inducción</td></tr>
+      <tr><td>Herramientas (tools)</td><td>Caja de herramientas</td></tr>
+      <tr><td>MCP (Model Context Protocol)</td><td>Enchufe estándar, tipo USB-C</td></tr>
+      <tr><td>Skills</td><td>Runbook: escrito una vez, invocado siempre igual</td></tr>
+      <tr><td>RAG (retrieval-augmented generation)</td><td>Biblioteca con bibliotecario</td></tr>
+      <tr><td>Memoria</td><td>Libreta</td></tr>
+      <tr><td>Subagentes</td><td>Delegar a un colega con su propia mesa</td></tr>
+      <tr><td>Permisos</td><td>Lo que puede tocar sin preguntar</td></tr>
+    </tbody>
+  </table>
+  <Fragment slot="notes">
+    <p>Abran con la analogía: un agente se arma como un pasante que llega a su primer día. Cada fila es una pieza y su equivalente en la empresa.</p>
+    <p>Recorran la tabla de arriba abajo sin detenerse en cada fila. Pregunten: ¿qué le darían ustedes a un pasante para que no tenga que preguntar todo? Transición: las siguientes slides recorren pieza por pieza. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>

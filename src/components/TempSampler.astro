@@ -1,0 +1,160 @@
+---
+/**
+ * Muestreo de la siguiente palabra para "El cielo es ___" con temperatura.
+ * data-p = probabilidad base (distribución ilustrativa). El script aplica softmax(log p / T) por instancia
+ * y se inicializa al cargar; las copias del presentador (cloneNode) quedan con el último estado, sin botones activos.
+ */
+const base: [string, number][] = [
+  ['azul', 0.55],
+  ['gris', 0.15],
+  ['despejado', 0.1],
+  ['infinito', 0.06],
+  ['rojo', 0.04],
+  ['el límite', 0.04],
+  ['oscuro', 0.03],
+  ['verde', 0.02],
+  ['de todos', 0.01],
+];
+const temps = [0.2, 0.7, 1.0, 1.5];
+---
+
+<div class="ts" data-temp-sampler>
+  <div class="ts-left">
+    <div class="ts-temps">
+      <span class="ts-cap">temperatura</span>
+      {temps.map((t) => (
+        <button type="button" class="ts-btn" data-temp={t} aria-pressed={t === 1 ? 'true' : 'false'}>{t.toFixed(1)}</button>
+      ))}
+    </div>
+    <div class="ts-bars">
+      {base.map(([word, p]) => (
+        <div class="ts-bar" data-p={p}>
+          <span class="ts-word">{word}</span>
+          <span class="ts-track"><span class="ts-fill"></span></span>
+          <span class="ts-pct"></span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="ts-right">
+    <div class="ts-prompt">El cielo es <span class="ts-blank">___</span></div>
+    <button type="button" class="ts-gen" data-generate>Generar 10</button>
+    <div class="ts-tags" aria-live="polite"></div>
+    <div class="ts-foot">Probabilidades ilustrativas.</div>
+  </div>
+</div>
+
+<style>
+  .ts {
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    gap: 56px;
+    padding: 36px 44px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .ts-left, .ts-right { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .ts-temps { display: flex; align-items: center; gap: 14px; }
+  .ts-cap { font: 400 26px/1 var(--mono); color: var(--muted); margin-right: 12px; }
+  .ts-btn {
+    font: 500 28px/1 var(--mono);
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 26px;
+    cursor: pointer;
+  }
+  .ts-btn:hover { border-color: var(--accent); }
+  .ts-btn[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+  .ts-bars { display: flex; flex-direction: column; gap: 6px; }
+  .ts-bar {
+    display: grid;
+    grid-template-columns: 210px 1fr 130px;
+    align-items: center;
+    gap: 20px;
+    min-height: 40px;
+    font: 400 26px/1 var(--mono);
+  }
+  .ts-word { white-space: nowrap; }
+  .ts-track { display: block; height: 18px; background: var(--tok-alt); border-radius: 9px; overflow: hidden; }
+  .ts-fill { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 9px; transition: width 0.35s; }
+  .ts-pct { text-align: right; color: var(--muted); }
+  .ts-prompt { font: 400 40px/1.3 var(--mono); }
+  .ts-blank { color: var(--accent); }
+  .ts-gen {
+    align-self: flex-start;
+    font: 500 28px/1 var(--mono);
+    color: var(--bg);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 16px 28px;
+    cursor: pointer;
+  }
+  .ts-gen:hover { box-shadow: 0 0 14px var(--accent-glow); }
+  .ts-tags { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 12px; flex: 1; }
+  /* Los .tag se crean por JS: no reciben el scope de Astro, por eso :global. */
+  .ts-tags :global(.tag) { font-size: 28px; }
+  .ts-foot { font: 400 26px/1.2 var(--mono); color: var(--muted); }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-temp-sampler]')) {
+    const bars = [...root.querySelectorAll<HTMLElement>('.ts-bar')];
+    const words = bars.map((b) => b.querySelector('.ts-word')!.textContent!);
+    const logs = bars.map((b) => Math.log(Number(b.dataset.p)));
+    const fills = bars.map((b) => b.querySelector<HTMLElement>('.ts-fill')!);
+    const pcts = bars.map((b) => b.querySelector<HTMLElement>('.ts-pct')!);
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.ts-btn')];
+    const tags = root.querySelector<HTMLElement>('.ts-tags')!;
+    let temp = 1;
+
+    // softmax(log p / T): T bajo concentra la masa en la palabra más probable; T alto la aplana.
+    const probs = () => {
+      const z = logs.map((l) => l / temp);
+      const max = Math.max(...z);
+      const e = z.map((v) => Math.exp(v - max));
+      const sum = e.reduce((a, b) => a + b, 0);
+      return e.map((v) => v / sum);
+    };
+
+    const render = () =>
+      probs().forEach((p, i) => {
+        fills[i].style.width = `${p * 100}%`;
+        pcts[i].textContent = p < 0.001 ? '<0.1%' : `${(p * 100).toFixed(1)}%`;
+      });
+
+    const pick = (p: number[]) => {
+      let r = Math.random();
+      for (let i = 0; i < p.length - 1; i++) {
+        r -= p[i];
+        if (r < 0) return i;
+      }
+      return p.length - 1;
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        temp = Number(btn.dataset.temp);
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+        render();
+      });
+    }
+
+    root.querySelector('[data-generate]')!.addEventListener('click', () => {
+      const p = probs();
+      tags.replaceChildren(
+        ...Array.from({ length: 10 }, () => {
+          const tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = words[pick(p)];
+          return tag;
+        }),
+      );
+    });
+
+    render();
+  }
+</script>

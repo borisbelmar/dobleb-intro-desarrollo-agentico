@@ -1,0 +1,27 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='RAG: el <span class="accent">bibliotecario</span>'>
+  <p class="lead">RAG (retrieval-augmented generation): buscar antes de responder.</p>
+  <div class="flow rag">
+    <div class="node" data-step="1"><strong>1 · Pregunta</strong><br />¿Con qué nota apruebo si falto al examen?</div>
+    <span class="arrow" data-step="2">→</span>
+    <div class="node" data-step="2"><strong>2 · Buscar</strong><br />Fragmentos parecidos en significado (embeddings)</div>
+    <span class="arrow" data-step="3">→</span>
+    <div class="node" data-step="3"><strong>3 · Pegar</strong><br />Fragmentos al contexto del modelo</div>
+    <span class="arrow" data-step="4">→</span>
+    <div class="node hi" data-step="4"><strong>4 · Responder</strong><br />Cita el artículo del reglamento</div>
+  </div>
+  <p class="small muted" data-step="4">Ejemplo ficticio: Reglamento académico, art. 12.</p>
+  <div class="callout">RAG no entrena el modelo. Solo cambia lo que entra a la ventana de contexto (context window).</div>
+  <Fragment slot="notes">
+    <p>RAG es una biblioteca con bibliotecario. El modelo no tiene el reglamento de memoria: el bibliotecario busca los fragmentos relevantes, los pone sobre la mesa y el modelo responde con ellos.</p>
+    <p>La búsqueda es por significado, con embeddings: vectores que comparan textos. No entrena el modelo con sus documentos. El ejemplo es ficticio: el reglamento real puede decir otra cosa. Pregunten: ¿qué fuente de la carrera les gustaría que un agente pudiera buscar? Transición: ahora dos piezas que guardan cosas entre trabajos. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .rag { gap: 16px; }
+  .rag .node { flex: 1; }
+</style>

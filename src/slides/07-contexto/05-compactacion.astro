@@ -1,0 +1,54 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Compactación, <span class="accent">paso a paso</span>'>
+  <div class="s-meter">
+    <div class="s-top">
+      <div class="label">Ocupación de la ventana</div>
+      <div class="s-pct">
+        <span data-step="1" data-step-out="2">20%</span>
+        <span data-step="2" data-step-out="3">45%</span>
+        <span data-step="3" data-step-out="4">70%</span>
+        <span class="danger" data-step="4" data-step-out="5">92% · context rot</span>
+        <span class="accent" data-step="5">32% tras compactar</span>
+      </div>
+    </div>
+    <div class="s-track">
+      <div class="s-seg s-base" style="width:20%" data-step="1">sistema + AGENTS.md</div>
+      <div class="s-seg s-conv" style="width:25%" data-step="2" data-step-out="5">conversación</div>
+      <div class="s-seg s-tools" style="width:25%" data-step="3" data-step-out="5">herramientas</div>
+      <div class="s-seg s-files" style="width:22%" data-step="4" data-step-out="5">archivos leídos</div>
+      <div class="s-seg s-sum" style="width:12%" data-step="5">resumen</div>
+    </div>
+  </div>
+  <div class="s-lost" data-step="6">
+    <div class="label">Se pierde en la compactación</div>
+    <ul class="list">
+      <li>Detalles exactos: números de línea, nombres y mensajes de error completos.</li>
+      <li>Por qué se descartó una idea. Sin esa nota, se vuelve a proponer.</li>
+      <li>Errores ya vistos y cómo se arreglaron.</li>
+    </ul>
+  </div>
+
+  <style>
+    .s-meter { display: flex; flex-direction: column; gap: 22px; }
+    .s-top { display: flex; justify-content: space-between; align-items: center; }
+    .s-pct { display: grid; font: 500 30px/1.2 var(--mono); text-align: right; }
+    .s-pct > span { grid-area: 1 / 1; justify-self: end; white-space: nowrap; }
+    .s-track { display: flex; height: 150px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .s-seg { flex: none; height: 100%; display: flex; align-items: center; padding: 0 22px; font: 400 24px/1 var(--mono); white-space: nowrap; overflow: hidden; box-shadow: inset -2px 0 0 var(--bg); }
+    .s-base { background: var(--accent-dim); color: var(--accent); }
+    .s-conv { background: var(--tok-alt); color: var(--fg); }
+    .s-tools { background: var(--warn-dim); color: var(--warn); }
+    .s-files { background: var(--danger-dim); color: var(--danger); }
+    .s-sum { background: var(--accent); color: var(--bg); }
+    .s-lost { display: flex; flex-direction: column; gap: 22px; }
+  </style>
+
+  <Fragment slot="notes">
+    <p>Avancen clic a clic. 20%: el sistema y AGENTS.md. 45% y 70%: la conversación y las herramientas. 92% en rojo: la zona de context rot, donde el rendimiento ya baja.</p>
+    <p>Clic 5: el arnés compacta. Se van el historial, las herramientas y los archivos, y queda un resumen chico. Clic 6: lo que se pierde. Pregunten al curso qué pérdida les dolería más.</p>
+    <p>Tiempo: 3 min. Transición: reglas prácticas para no llegar a 92%.</p>
+  </Fragment>
+</Slide>

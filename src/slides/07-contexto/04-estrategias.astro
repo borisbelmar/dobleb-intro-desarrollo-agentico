@@ -1,0 +1,34 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title="Cuatro estrategias de contexto">
+  <div class="grid-4">
+    <div class="card">
+      <div class="label">01</div>
+      <h3>Escribir</h3>
+      <p>Notas fuera de la ventana: un archivo de plan y otro de progreso. El agente los relee al empezar.</p>
+    </div>
+    <div class="card">
+      <div class="label">02</div>
+      <h3>Seleccionar</h3>
+      <p>Traer solo lo relevante, justo cuando hace falta. Es la base de RAG (retrieval-augmented generation), en anatomía.</p>
+    </div>
+    <div class="card hi">
+      <div class="label">03</div>
+      <h3>Comprimir</h3>
+      <p>Compactación: resumir el historial para liberar espacio. Se gana espacio y se pierde detalle.</p>
+    </div>
+    <div class="card">
+      <div class="label">04</div>
+      <h3>Aislar</h3>
+      <p>Subagentes con su propia ventana. Trabajan fuera de tu mesa y devuelven solo el resumen.</p>
+    </div>
+  </div>
+  <div class="callout">Se combinan. Un agente escribe su plan, compacta y delega una subtarea.</div>
+
+  <Fragment slot="notes">
+    <p>Recorran las cuatro con un ejemplo de la calculadora de notas: el plan en un archivo, solo la función de promedio en la mesa, un resumen del historial y un subagente para los tests.</p>
+    <p>Tiempo: 2 min. Transición: comprimir, paso a paso.</p>
+  </Fragment>
+</Slide>

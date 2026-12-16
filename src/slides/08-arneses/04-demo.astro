@@ -1,0 +1,34 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+---
+
+<Slide title='Demo en vivo <span class="accent">(respaldo)</span>'>
+  <Window title="calculadora-notas: claude" class="s-term">
+    <div class="prompt" data-step="1">claude</div>
+    <div class="ask" data-step="1">Lee AGENTS.md. Crea notas.py y test_notas.py con cuatro tests. Corre pytest -q y corrige.</div>
+    <div class="out" data-step="2">• Leo AGENTS.md: Python 3.12, escala 1.0 a 7.0, redondeo a un decimal.</div>
+    <div class="out" data-step="3">• Creo notas.py y test_notas.py con cuatro tests.</div>
+    <div class="prompt" data-step="4">pytest -q</div>
+    <div class="out" data-step="4">...F  [100%]</div>
+    <div class="err" data-step="4">FAILED test_notas.py::test_redondeo_3_95 - assert 3.9 == 4.0</div>
+    <div class="err" data-step="4">1 failed, 3 passed in 0.05s</div>
+    <div class="out" data-step="5">• promedio([3.8, 4.1], [1, 1]) da 3.9: los floats quedan bajo 3.95.</div>
+    <div class="out" data-step="5">• Cambio round() por Decimal con ROUND_HALF_UP.</div>
+    <div class="prompt" data-step="6">pytest -q</div>
+    <div class="ok" data-step="6">....  [100%]</div>
+    <div class="ok" data-step="6">4 passed in 0.03s</div>
+  </Window>
+
+  <style>
+    .ask::before { content: '> '; color: var(--accent); }
+    .ask { color: var(--fg); }
+  </style>
+
+  <Fragment slot="notes">
+    <p>Demo en vivo. Antes de clase: carpeta <code>calculadora-notas/</code> con git iniciado, <code>pytest</code> instalado, <code>claude</code> con sesión iniciada y un AGENTS.md con Python 3.12, escala 1.0 a 7.0 y redondeo a un decimal. Ese archivo no debe llevar la regla ROUND_HALF_UP que aparece en la slide 06/02: con ella el agente acierta a la primera y no hay fallo que mostrar. Hagan una corrida de prueba diez minutos antes.</p>
+    <p>Prompt exacto, dentro de la carpeta, con <code>claude</code>: “Lee AGENTS.md. Crea notas.py con promedio(notas, pesos) para la escala 1.0 a 7.0 y redondeo a un decimal. Crea test_notas.py con cuatro tests: promedio simple, promedio ponderado, promedio([3.8, 4.1], [1, 1]) == 4.0 (el caso 3.95) y una nota fuera de escala. Corre pytest -q y corrige hasta que pase. No agregues dependencias.”</p>
+    <p>Qué mostrar, en orden: que lee AGENTS.md, los dos archivos creados, la línea “1 failed” con el caso 3.95 y el arreglo con Decimal y ROUND_HALF_UP, y el “4 passed” final. Expliquen el porqué: 3.8 más 4.1, dividido por dos, da 3.9499999999999997 en floats, y round() lo lleva a 3.9. Tiempo: 8 min.</p>
+    <p>Si falla: (1) si Claude Code no abre, no hay internet o se acabó la cuota, vuelvan a esta slide: la transcripción se revela por pasos y se narra igual. (2) Si el agente da vueltas sin avanzar, Ctrl+C y pídanle: “Para y resume lo que hiciste y lo que falta”; ese resumen también es contexto. (3) Si el agente acierta a la primera, no lo fuercen: muestren el test del 3.95 y expliquen por qué round() falla con floats. No pasen más de dos minutos peleando con el terminal en vivo.</p>
+  </Fragment>
+</Slide>

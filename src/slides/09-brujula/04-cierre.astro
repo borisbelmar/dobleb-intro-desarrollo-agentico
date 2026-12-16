@@ -1,0 +1,24 @@
+---
+import Slide from '../../components/Slide.astro';
+import Decode from '../../components/Decode.astro';
+import LayersDiagram from '../../components/LayersDiagram.astro';
+---
+
+<Slide layout="cover">
+  <div class="mapa">
+    <LayersDiagram />
+  </div>
+  <h1 class="rgb-idle"><Decode text="Ahora: " /><Decode text="experimenten" delay={400} /><span class="accent">.</span></h1>
+  <div class="row">
+    <span class="tag">Boris Belmar</span>
+    <a href="https://dobleb.cl">https://dobleb.cl</a>
+  </div>
+  <Fragment slot="notes">
+    <p>Volver al diagrama, de adentro hacia afuera, y decir que cada capa es algo que pueden probar esta semana. Tiempo aprox. 1 min.</p>
+    <p>Dejar el contacto visible mientras responden preguntas. Cerrar con la regla de la ruta: nunca entreguen lo que no pueden explicar.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .mapa { width: 1100px; margin: 0 auto; }
+</style>

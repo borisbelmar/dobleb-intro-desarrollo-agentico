@@ -1,0 +1,32 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+---
+
+<Slide title='Con y sin <span class="accent">AGENTS.md</span>'>
+  <div class="grid-2">
+    <Window title="sin AGENTS.md">
+      <div class="prompt">agente "agrega la nota de recuperativo"</div>
+      <div class="out">leyendo notas.py</div>
+      <div class="err">escala elegida: 0 a 100</div>
+      <div class="err">+ pip install pandas</div>
+      <div class="err">tests: no ejecutados</div>
+      <div class="out">listo</div>
+    </Window>
+    <div data-step="1">
+      <Window title="con AGENTS.md">
+        <div class="prompt">agente "agrega la nota de recuperativo"</div>
+        <div class="out">leyendo AGENTS.md</div>
+        <div class="ok">escala 1.0 a 7.0</div>
+        <div class="ok">redondeo ROUND_HALF_UP con Decimal</div>
+        <div class="prompt">pytest -q</div>
+        <div class="ok">3 passed</div>
+      </Window>
+    </div>
+  </div>
+  <div class="callout" data-step="2">Mismo modelo, mismo pedido. Cambió el archivo de instrucciones.</div>
+  <Fragment slot="notes">
+    <p>Miren la ventana de la izquierda. Mismo modelo y mismo pedido. Sin AGENTS.md el agente elige una escala de 0 a 100, instala pandas y no corre los tests. Es una transcripción ilustrativa, no una captura real.</p>
+    <p>Ahora la de la derecha: con AGENTS.md respeta la escala, usa el redondeo y corre pytest -q. Pregunten: ¿qué regla pondrían ustedes en su propio AGENTS.md? Transición: con esto cerramos las piezas del agente; ahora, la ventana de contexto, donde todo se paga. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>

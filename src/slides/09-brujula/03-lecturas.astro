@@ -1,0 +1,58 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const posts = [
+  { titulo: 'Agente = objetivo, herramientas, bucle y límites', seccion: '05 · agentes', url: 'https://dobleb.cl/es/blog/agentes-de-que-va-copilot/' },
+  { titulo: 'El contexto versionado es infraestructura', seccion: '07 · contexto', url: 'https://dobleb.cl/es/blog/evitemos-el-vibe-coding-context-engineering/' },
+  { titulo: 'El arnés, no el modelo, define el resultado', seccion: '08 · arneses', url: 'https://dobleb.cl/es/blog/harness-engineering/' },
+  { titulo: 'El humano va en la frontera de los errores caros', seccion: '04 · asistentes', url: 'https://dobleb.cl/es/blog/human-in-the-loop-alucinaciones/' },
+  { titulo: 'Entrar con criterio: leer y verificar', seccion: '04 · asistentes', url: 'https://dobleb.cl/es/blog/el-nuevo-perfil-del-junior/' },
+];
+
+const canonicas = [
+  { titulo: 'Attention Is All You Need (2017)', detalle: 'Paper del Transformer', url: 'https://arxiv.org/abs/1706.03762' },
+  { titulo: 'Effective context engineering for AI agents', detalle: 'Anthropic', url: 'https://anthropic.com/research/effective-context-engineering-for-ai-agents' },
+  { titulo: 'Context rot', detalle: 'Chroma, 18 LLMs, jul-2025', url: 'https://trychroma.com/research/context-rot' },
+  { titulo: 'Model Context Protocol', detalle: 'Estándar abierto para conectar agentes', url: 'https://modelcontextprotocol.io' },
+  { titulo: 'Agent Skills', detalle: 'Formato abierto de skills', url: 'https://agentskills.io' },
+];
+---
+
+<Slide title='Para <span class="accent">seguir leyendo</span>'>
+  <div class="cols">
+    <div>
+      <div class="label">Posts del autor · dobleB.cl</div>
+      <ul class="list lect">
+        {posts.map((p) => (
+          <li>
+            <strong>{p.titulo}</strong> <span class="tag muted">{p.seccion}</span>
+            <br /><a href={p.url}>{p.url}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <div class="label">Canónicas</div>
+      <ul class="list lect">
+        {canonicas.map((c) => (
+          <li>
+            <strong>{c.titulo}</strong> <span class="muted">· {c.detalle}</span>
+            <br /><a href={c.url}>{c.url}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Los posts son míos: cada uno calza con una sección de esta clase, así que pueden volver a ellos por tema. Tiempo aprox. 1 min.</p>
+    <p>De las canónicas, si leen una sola, que sea la de Anthropic sobre ingeniería de contexto. Transición: el cierre.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .lect { gap: 16px; }
+  .lect li { font-size: 28px; line-height: 1.35; }
+  .lect a { font: 400 22px/1.3 var(--mono); overflow-wrap: anywhere; }
+  .lect .tag { font-size: 20px; }
+</style>

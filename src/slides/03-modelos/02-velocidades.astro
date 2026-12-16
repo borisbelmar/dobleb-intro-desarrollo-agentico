@@ -1,0 +1,55 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const velocidades = [
+  {
+    step: 1,
+    nivel: 'rápido',
+    titulo: 'El compañero de al lado',
+    texto: 'Responde al tiro. Barato y veloz.',
+    uso: 'Para: autocompletar, resumir, preguntas simples.',
+    familias: ['Haiku 5.5', 'GPT-6 Luna', 'Gemini 4 Hydrogen', 'deepseek-flash'],
+  },
+  {
+    step: 2,
+    nivel: 'uso general',
+    titulo: 'El ayudante',
+    texto: 'Hace el trabajo del día a día.',
+    uso: 'Para: escribir funciones, explicar código, redactar.',
+    familias: ['Sonnet 5.5', 'GPT-6.2 Sol', 'Gemini 4 Neon'],
+  },
+  {
+    step: 3,
+    nivel: 'razonamiento',
+    titulo: 'El profesor que se toma su tiempo',
+    texto: 'Piensa antes de responder. Gasta más tokens y tarda más.',
+    uso: 'Para: problemas de varios pasos, diseño, errores difíciles.',
+    familias: ['Opus 5.5', 'GPT-6.3 Astra', 'Gemini 4 Carbon', 'DeepSeek V4-Pro'],
+  },
+];
+---
+
+<Slide title='Rápido, general o <span class="accent">de razonamiento</span>'>
+  <div class="grid-3 fill">
+    {velocidades.map((v) => (
+      <div class="card" data-step={v.step}>
+        <div class="label">{v.nivel}</div>
+        <h3>{v.titulo}</h3>
+        <p>{v.texto}</p>
+        <p>{v.uso}</p>
+        <div class="familias">
+          {v.familias.map((f) => <span class="tag muted">{f}</span>)}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="callout">Empieza con el rápido. Sube de velocidad solo si la respuesta falla.</div>
+  <Fragment slot="notes">
+    <p>Preguntar a la clase: ¿qué modelo usarían para responder un mensaje corto? ¿Y para un error que no entienden? Revelar cada columna y leer sus familias. Tiempo aprox. 2 min.</p>
+    <p>Transición: el razonamiento tiene un costo, y lo vemos con un acertijo.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .familias { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+</style>

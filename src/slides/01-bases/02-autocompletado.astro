@@ -1,0 +1,15 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Un LLM predice el <span class="accent">siguiente token</span>'>
+  <p class="lead">Es como el autocompletado del celular, entrenado con casi todo internet.</p>
+  <div class="label">Escribe en el chat cómo termina</div>
+  <div class="statement">Hola, ¿cómo <span class="accent">___</span>?</div>
+  <p data-step="1">Casi todos escriben: <code>estás</code></p>
+  <div class="callout" data-step="2">Eso es predecir el siguiente token. Y repetirlo, una vez tras otra.</div>
+  <Fragment slot="notes">
+    <p>Pidan que escriban en el chat cómo termina la frase. Espérenlas antes de avanzar.</p>
+    <p>Al revelar el paso 1, la mayoría coincide: estás. Eso es predecir el siguiente token; el paso 2 lo repite una y otra vez. Transición: ¿cómo aprende a predecir? Tiempo: 1.5 min.</p>
+  </Fragment>
+</Slide>

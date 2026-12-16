@@ -1,0 +1,12 @@
+---
+import Slide from '../../components/Slide.astro';
+import LayersDiagram from '../../components/LayersDiagram.astro';
+---
+
+<Slide title='Todo es <span class="accent">en capas</span>'>
+  <LayersDiagram reveal />
+  <Fragment slot="notes">
+    <p>Mostrar el diagrama completo y decir que es la agenda de la clase. Pulsar para revelar de adentro hacia afuera: LLM, asistente, agente y orquestación. Tiempo aprox. 1 min.</p>
+    <p>Cada capa agrega algo a la de abajo; las próximas slides muestran qué. Pregúntenles qué creen que agrega la orquestación a un agente solo. Transición: partimos con una analogía.</p>
+  </Fragment>
+</Slide>

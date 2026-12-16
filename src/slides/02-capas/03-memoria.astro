@@ -1,0 +1,30 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+import { Code } from 'astro:components';
+
+const apertura = '{\n  "messages": [';
+const cierre = '  ]\n}';
+const mensajes = [
+  { step: 1, linea: '    {"role": "system", "content": "Responde en español y con brevedad."},' },
+  { step: 2, linea: '    {"role": "user", "content": "¿Con qué nota apruebo?"},' },
+  { step: 3, linea: '    {"role": "assistant", "content": "Con 4.0."},' },
+  { step: 4, linea: '    {"role": "user", "content": "¿Y si tengo 3.95?"},' },
+  { step: 5, linea: '    {"role": "assistant", "content": "3.95 queda en el límite. Depende del redondeo."}' },
+];
+---
+
+<Slide title='La memoria es una <span class="accent">ilusión</span>'>
+  <Window title="historial enviado en cada llamada">
+    <Code code={apertura} lang="json" theme="css-variables" wrap />
+    {mensajes.map((m) => (
+      <div data-step={m.step}><Code code={m.linea} lang="json" theme="css-variables" wrap /></div>
+    ))}
+    <Code code={cierre} lang="json" theme="css-variables" wrap />
+  </Window>
+  <div class="callout" data-step="6">Cada turno reenvía TODO el historial. Por eso las conversaciones largas cuestan más.</div>
+  <Fragment slot="notes">
+    <p>Recorrer el JSON pulsación por pulsación. Pregunten: ¿recuerda el modelo la respuesta anterior? Ustedes la ven aquí, pero el modelo solo recibe esta lista completa, de nuevo, en cada llamada. Tiempo aprox. 2 min.</p>
+    <p>Esa es la ilusión de la sesión, y por eso una conversación larga cuesta más: cada turno paga todo lo anterior. Transición: qué pasa cuando esa lista se llena lo vemos en la sección de contexto.</p>
+  </Fragment>
+</Slide>

@@ -1,0 +1,33 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Entrenamiento en <span class="accent">tres etapas</span>'>
+  <div class="flow stages">
+    <div class="node hi">
+      <strong>1 · Pre-entrenamiento</strong>
+      <span>Lee billones de tokens y aprende a predecir el siguiente.</span>
+    </div>
+    <span class="arrow">→</span>
+    <div class="node">
+      <strong>2 · Ajuste con instrucciones</strong>
+      <span>Aprende a conversar y a seguir órdenes.</span>
+    </div>
+    <span class="arrow">→</span>
+    <div class="node">
+      <strong>3 · Ajuste con preferencias</strong>
+      <span>Aprende a dar respuestas útiles y seguras.</span>
+    </div>
+  </div>
+  <div class="callout">Large: miles de millones de parámetros, los números que el entrenamiento ajusta.</div>
+  <Fragment slot="notes">
+    <p>Expliquen las tres etapas en orden. La primera lee enormes cantidades de texto y aprende a predecir; la segunda enseña a conversar y seguir órdenes; la tercera, a preferir respuestas útiles y seguras.</p>
+    <p>Large significa miles de millones de parámetros, sin matemáticas. Transición: el modelo lee todo el texto a la vez; ¿cómo decide qué palabras importan? Tiempo: 1.5 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .stages { align-items: stretch; flex-wrap: nowrap; }
+  .stages .node { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .stages .node span { color: var(--muted); }
+</style>

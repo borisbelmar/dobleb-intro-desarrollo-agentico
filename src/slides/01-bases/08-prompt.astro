@@ -1,0 +1,34 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+---
+
+<Slide title='Prompt malo vs <span class="accent">prompt bueno</span>'>
+  <div class="cmp">
+    <Window title="prompt malo">
+      <div class="chat">
+        <div class="msg user">hazme un programa de notas</div>
+      </div>
+      <div class="out">Resultado: adivina escala, pesos y redondeo.</div>
+    </Window>
+    <Window title="prompt bueno">
+      <div class="part"><span class="tag">rol</span><span>Eres profesor de programación de primer año.</span></div>
+      <div class="part"><span class="tag">contexto</span><span>Notas de 1.0 a 7.0; se aprueba con 4.0. Pesos: Prueba 1 30%, Prueba 2 30%, Proyecto 40%.</span></div>
+      <div class="part"><span class="tag">tarea</span><span>En Python, función promedio(notas, pesos). Redondea a un decimal con ROUND_HALF_UP.</span></div>
+      <div class="part"><span class="tag">formato</span><span>Solo el código, con comentarios breves.</span></div>
+      <div class="part"><span class="tag">ejemplo</span><span>promedio([3.0, 4.0, 4.0], [0.3, 0.3, 0.4]) → 3.7</span></div>
+    </Window>
+  </div>
+  <div class="callout">Cada parte quita una adivinanza al modelo.</div>
+  <Fragment slot="notes">
+    <p>Pregunten qué le devolvería el modelo a «hazme un programa de notas». La respuesta: adivina la escala, los pesos y el redondeo.</p>
+    <p>Muestren el prompt bueno y pidan que nombren cada parte. Transición: ni con el mejor prompt el modelo lo sabe todo. Tiempo: 1.5 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .cmp { display: grid; grid-template-columns: 1fr 1.5fr; gap: 44px; align-items: start; }
+  .out { margin-top: 18px; color: var(--muted); }
+  .part { display: flex; align-items: baseline; gap: 18px; margin-bottom: 14px; }
+  .part .tag { font-size: 22px; flex: none; }
+</style>

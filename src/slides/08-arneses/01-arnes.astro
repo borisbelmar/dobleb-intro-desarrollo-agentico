@@ -1,0 +1,31 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Arnés: <span class="accent">todo lo demás</span>'>
+  <p class="lead">Arnés (harness): todo lo que no es el modelo.</p>
+  <div class="grid-2">
+    <div class="card">
+      <div class="label">motor</div>
+      <h3>Modelo</h3>
+      <p>Predice el siguiente token. Solo produce texto. No ejecuta nada.</p>
+    </div>
+    <div class="card hi">
+      <div class="label">auto</div>
+      <h3>Arnés</h3>
+      <ul class="list">
+        <li>Bucle: pensar, actuar, observar</li>
+        <li>Herramientas</li>
+        <li>Permisos</li>
+        <li>Gestión de contexto</li>
+        <li>Interfaz</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">Mismo motor, otro auto: otra carrera.</div>
+
+  <Fragment slot="notes">
+    <p>Pregunten al curso qué hace un agente además del modelo. Usen la analogía: el modelo es el motor y el arnés es el auto.</p>
+    <p>Mismo motor en otro auto, otra carrera: por eso dos productos con el mismo modelo se comportan distinto. Tiempo: 2 min. Transición: qué arneses existen hoy.</p>
+  </Fragment>
+</Slide>

@@ -1,0 +1,17 @@
+---
+import Slide from '../../components/Slide.astro';
+import LayersDiagram from '../../components/LayersDiagram.astro';
+---
+
+<Slide title='Hoy no aprenden una herramienta. <span class="accent">Aprenden un mapa.</span>'>
+  <p class="lead">De adentro hacia afuera: cada capa agrega una pieza.</p>
+  <div class="mapa"><LayersDiagram /></div>
+  <Fragment slot="notes">
+    <p>Recorran las capas como agenda: LLM, asistente, agente y orquestación. Cada una se construye sobre la anterior, y la clase sigue ese orden.</p>
+    <p>Digan que el hilo conductor será una calculadora de notas. Transición: antes, el hilo. Tiempo: 0.5 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .mapa { width: 1440px; align-self: center; }
+</style>

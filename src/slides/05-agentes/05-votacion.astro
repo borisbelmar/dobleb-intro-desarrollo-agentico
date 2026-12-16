@@ -1,0 +1,23 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='¿Asistente o <span class="accent">agente?</span>'>
+  <p class="lead">Respondan en el chat: A (asistente) o B (agente).</p>
+  <table class="t">
+    <thead>
+      <tr><th>Caso</th><th>Respuesta</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ChatGPT responde sin buscar en la web</td><td><span class="tag" data-step="1">A · asistente</span></td></tr>
+      <tr><td>ChatGPT busca en la web antes de responder</td><td><span class="tag" data-step="2">B · agente ligero</span></td></tr>
+      <tr><td>Autocompletado de Copilot en el editor</td><td><span class="tag muted" data-step="3">ninguno · LLM directo</span></td></tr>
+      <tr><td>Claude Code arregla tests hasta que pasan</td><td><span class="tag" data-step="4">B · agente</span></td></tr>
+    </tbody>
+  </table>
+  <div class="statement" data-step="5">Es un espectro, <span class="accent">no una caja.</span></div>
+  <Fragment slot="notes">
+    <p>Voten en el chat, unos 30 segundos. Revelen una por una. ChatGPT y Copilot son productos; la marca no decide. Decide si hay bucle, herramientas y límites.</p>
+    <p>El caso del autocompletado no es agente ni asistente: es un LLM directo que completa el siguiente token. Cierre: es un espectro, no una caja. Transición: ¿qué hay dentro del arnés?</p>
+  </Fragment>
+</Slide>

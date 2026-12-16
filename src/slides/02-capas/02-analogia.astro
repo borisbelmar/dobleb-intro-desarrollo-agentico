@@ -1,0 +1,46 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const capas = [
+  {
+    step: 1,
+    capa: 'LLM',
+    titulo: 'Pasante brillante',
+    texto: 'Sabe mucho. Tiene amnesia anterógrada: no recuerda la llamada anterior.',
+  },
+  {
+    step: 2,
+    capa: 'Asistente',
+    titulo: 'Pasante con reglamento',
+    texto: 'Tiene un reglamento (system prompt) y una libreta: la sesión del chat. Responde. No actúa.',
+  },
+  {
+    step: 3,
+    capa: 'Agente',
+    titulo: 'Pasante con computador',
+    texto: 'Usa herramientas (tools): terminal, archivos, internet. Tiene un objetivo y límites. Actúa y verifica.',
+  },
+  {
+    step: 4,
+    capa: 'Orquestación',
+    titulo: 'Equipo con coordinador',
+    texto: 'Varios pasantes trabajan en paralelo. Un coordinador reparte el trabajo y revisa.',
+  },
+];
+---
+
+<Slide title='Cada capa, <span class="accent">un pasante distinto</span>'>
+  <div class="grid-4 fill">
+    {capas.map((c) => (
+      <div class="card" data-step={c.step}>
+        <div class="label">{c.capa}</div>
+        <h3>{c.titulo}</h3>
+        <p>{c.texto}</p>
+      </div>
+    ))}
+  </div>
+  <Fragment slot="notes">
+    <p>Una tarjeta por pulsación, de la primera a la última. En cada una pregunten qué le agrega la capa a la anterior: reglamento y libreta, luego computador y objetivo, luego equipo. Tiempo aprox. 2 min.</p>
+    <p>La libreta es la sesión, no memoria de largo plazo. Transición: la slide siguiente muestra por qué la memoria es una ilusión.</p>
+  </Fragment>
+</Slide>

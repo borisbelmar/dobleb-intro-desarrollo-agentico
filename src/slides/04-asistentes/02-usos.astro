@@ -1,0 +1,28 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Cuatro usos <span class="accent">para primer año</span>'>
+  <div class="grid-2">
+    <div class="card" data-step="1">
+      <h3>Explicar un error</h3>
+      <p>Pega el error completo y pide la causa, no el parche. Así aprendes a leerlo.</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>Generar casos de prueba</h3>
+      <p>Pide casos de borde: <code>3.95</code>, <code>4.0</code>, <code>7.5</code> (fuera de escala). Revísalos tú: también se equivoca.</p>
+    </div>
+    <div class="card" data-step="3">
+      <h3>Tutor socrático</h3>
+      <p>Pide preguntas en vez de respuestas. Es el uso que más aprendizaje deja.</p>
+    </div>
+    <div class="card" data-step="4">
+      <h3>Pato de goma</h3>
+      <p>Explícale tu código línea por línea. Si no puedes explicarlo, todavía no lo entiendes.</p>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Cuatro usos para primer año. El patrón: el modelo explica, pregunta o genera casos; la decisión y la verificación son de ustedes.</p>
+    <p>Pregunten: ¿cuál de estos usaron esta semana? Transición: ahora lo prueban ustedes mismos.</p>
+  </Fragment>
+</Slide>

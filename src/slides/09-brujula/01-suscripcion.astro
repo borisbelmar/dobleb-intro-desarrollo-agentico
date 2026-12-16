@@ -1,0 +1,31 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Cuatro pasos, <span class="accent">de gratis a pagado</span>'>
+  <div class="bloque">
+    <div class="callout warn">Google AI Plus gratis 1 año para universitarios en Chile. Canjéalo antes del 31-dic-2026.</div>
+    <p class="small"><a href="https://gemini.google/cl/students/?hl=es-419">https://gemini.google/cl/students/?hl=es-419</a></p>
+    <table class="t">
+      <thead>
+        <tr><th>Paso</th><th>Qué usar</th><th>Costo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 · Asistente</td><td>duck.ai (sin cuenta), o el plan gratis de ChatGPT, Gemini o Claude</td><td class="mono">$0</td></tr>
+        <tr><td>2 · Primer agente</td><td>Antigravity CLI (<code>agy</code>), gratis con cuota semanal, o GitHub Copilot Free / Student</td><td class="mono">$0</td></tr>
+        <tr><td>3 · Si pagas, solo uno</td><td>Claude Pro (Claude Code), ChatGPT Plus (Codex CLI) o Google AI Pro (Antigravity)</td><td class="mono">USD 17–20</td></tr>
+        <tr><td>4 · API para experimentar</td><td>OpenRouter con modelos <code>:free</code> (50 consultas/día), o deepseek-flash</td><td class="mono">$0–10</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">Precios al 16-dic-2026. Copilot Student: verifica si sigue abierto en <a href="https://education.github.com/pack">https://education.github.com/pack</a></p>
+  </div>
+  <Fragment slot="notes">
+    <p>Empezar por el aviso: si son universitarios en Chile, canjeen el Google AI Plus antes del 31 de diciembre. Los pasos 1 y 2 cuestan cero; el paso 3 es una sola suscripción, no todas.</p>
+    <p>El paso 4 es API para experimentar, con montos chicos al principio. Verifiquen cada precio antes de pagar, porque cambian. Tiempo aprox. 1.5 min. Transición: una ruta de cuatro semanas para usar esto de verdad.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .bloque { display: flex; flex-direction: column; gap: 20px; }
+  td { padding-top: 10px; padding-bottom: 10px; }
+</style>

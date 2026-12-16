@@ -1,0 +1,37 @@
+---
+import Slide from '../../components/Slide.astro';
+import Window from '../../components/Window.astro';
+
+const agents = [
+  '# Calculadora de notas',
+  '',
+  '## Stack y comandos',
+  '- Python 3.12. Tests con pytest.',
+  '- Tests: `pytest -q`',
+  '',
+  '## Reglas',
+  '- Escala 1.0 a 7.0. Aprueba con 4.0.',
+  '- Redondeo a un decimal con ROUND_HALF_UP.',
+  '- No agregar dependencias sin preguntar.',
+  '',
+  '## Estilo',
+  '- Type hints en cada función.',
+  '- Comentarios solo si explican el porqué.',
+].join('\n');
+---
+
+<Slide title='Instrucciones del proyecto: <code>AGENTS.md</code>'>
+  <div class="grid-2">
+    <Window title="AGENTS.md" code={agents} lang="markdown" />
+    <ul class="list">
+      <li>Vive en el repo, junto al código.</li>
+      <li>El agente la lee al empezar a trabajar.</li>
+      <li>Una regla, un solo lugar. Se versiona con git.</li>
+      <li>Es otra capa: no es el system prompt.</li>
+    </ul>
+  </div>
+  <Fragment slot="notes">
+    <p>Esta es la primera pieza de la calculadora: un AGENTS.md en la raíz del repo. Léanlo en voz alta: stack, comandos y reglas. Ninguna regla depende de que alguien se acuerde de pegarla en el chat.</p>
+    <p>Insistan en que se versiona con el código, como cualquier otro archivo. Otros arneses usan CLAUDE.md; la idea es la misma. Transición: si el pasante necesita manos, ahí entran las herramientas. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>

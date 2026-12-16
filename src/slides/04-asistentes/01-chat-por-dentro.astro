@@ -1,0 +1,17 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Un chat es <span class="accent">texto de ida y vuelta</span>'>
+  <p class="lead">El modelo recibe todo de nuevo en cada turno.</p>
+  <div class="chat">
+    <div class="msg sys">Eres un tutor de programación para primer año. Responde en español, en pocas líneas.</div>
+    <div class="msg user" data-step="1">¿Con qué nota apruebo?</div>
+    <div class="msg ai" data-step="2">Con 4.0 o más, en la escala de 1.0 a 7.0.</div>
+  </div>
+  <p class="callout" data-step="3">El asistente solo produce texto. No ejecuta nada.</p>
+  <Fragment slot="notes">
+    <p>Pregunten: ¿qué ven en el chat? Son tres burbujas. La punteada es el system prompt, que normalmente no ven, aunque el modelo lo recibe igual. En cada turno se reenvía todo y el modelo solo devuelve texto.</p>
+    <p>Transición: si solo produce texto, hoy vemos qué le sirve a un estudiante de primer año. Unos 2 minutos.</p>
+  </Fragment>
+</Slide>

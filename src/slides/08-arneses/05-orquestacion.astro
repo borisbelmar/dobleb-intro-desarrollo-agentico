@@ -1,0 +1,31 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Orquestación de <span class="accent">agentes</span>'>
+  <div class="node hi">Coordinador: reparte la tarea y junta los resultados</div>
+  <div class="grid-3">
+    <div class="card">
+      <span class="tag">worktree · func-promedio</span>
+      <h3>Agente A</h3>
+      <p>Escribe promedio() en notas.py.</p>
+    </div>
+    <div class="card">
+      <span class="tag">worktree · tests-borde</span>
+      <h3>Agente B</h3>
+      <p>Escribe tests de borde: 3.95, y notas de 0.9 y 7.1 fuera de escala.</p>
+    </div>
+    <div class="card">
+      <span class="tag">worktree · revision</span>
+      <h3>Agente C</h3>
+      <p>Revisa los tests y el diff. Señala lo que falta.</p>
+    </div>
+  </div>
+  <div class="callout">Tú revisas los diffs y decides qué se integra. Es el siguiente nivel, no el primero.</div>
+  <p class="small muted">Ejemplo: Orca, código abierto (MIT): <a href="https://orca.dev">https://orca.dev</a></p>
+
+  <Fragment slot="notes">
+    <p>Expliquen el esquema: un coordinador reparte la tarea y cada agente trabaja en su git worktree, es decir, una copia de trabajo por rama para que no se pisen. Ustedes revisan los diffs antes de integrar.</p>
+    <p>Con la calculadora: A escribe promedio(), B escribe los tests de borde y C revisa. Orca (https://orca.dev, MIT) hace exactamente esto; es el ejemplo para quien quiera mirarlo después. Insistan: es el siguiente nivel, no el primero. Tiempo: 2 min.</p>
+  </Fragment>
+</Slide>

@@ -1,0 +1,22 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Aprender, no solo <span class="accent">entregar</span>'>
+  <p class="lead">Si no puedes explicarlo, <span class="accent">no lo entregues.</span></p>
+  <div class="grid-2">
+    <div class="card danger" data-step="1">
+      <h3>Como copiador</h3>
+      <p>El código entra y el criterio no. En la prueba no hay asistente.</p>
+    </div>
+    <div class="card hi" data-step="2">
+      <h3>Como tutor</h3>
+      <p>Tú escribes y explicas. El modelo pregunta, critica y propone casos de borde.</p>
+    </div>
+  </div>
+  <p class="callout" data-step="3">Tu criterio es lo que se entrena en primer año. Revisar es tu trabajo.</p>
+  <Fragment slot="notes">
+    <p>Pregunta para la sala: ¿alguna vez entregaron código que no entendían? No hace falta levantar la mano. Si no lo pueden explicar en voz alta, no lo entreguen.</p>
+    <p>La IA sirve de tutor; el riesgo es que se vuelva copiador. El humano va en la frontera de los errores caros. Transición: pasamos a agentes.</p>
+  </Fragment>
+</Slide>

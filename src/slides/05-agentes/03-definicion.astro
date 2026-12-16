@@ -1,0 +1,28 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Un agente tiene <span class="accent">cuatro piezas</span>'>
+  <div class="grid-2">
+    <div class="card" data-step="1">
+      <h3>Objetivo</h3>
+      <p>Algo verificable. Calculadora: que <code>pytest -q</code> pase sin errores.</p>
+    </div>
+    <div class="card" data-step="2">
+      <h3>Herramientas</h3>
+      <p>Leer y escribir archivos, correr comandos. Calculadora: crear <code>notas.py</code> y ejecutarlo.</p>
+    </div>
+    <div class="card hi" data-step="3">
+      <h3>Bucle con verificación</h3>
+      <p>Escribe, prueba, corrige. Calculadora: repite hasta que el test del redondeo pase.</p>
+    </div>
+    <div class="card warn" data-step="4">
+      <h3>Límites</h3>
+      <p>No tocar nada fuera del repo. Calculadora: detenerse tras 3 intentos y pedir ayuda.</p>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Cuatro piezas, cada una con ejemplo de la calculadora. Sin objetivo verificable no hay cuándo parar; sin herramientas solo habla; sin bucle no corrige; sin límites puede tocar lo que no debe.</p>
+    <p>Transición: veamos el bucle en acción con los tests de notas.</p>
+  </Fragment>
+</Slide>

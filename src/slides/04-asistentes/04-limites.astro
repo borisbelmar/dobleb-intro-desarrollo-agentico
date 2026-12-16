@@ -1,0 +1,28 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Sin herramientas, <span class="accent">no comprueba nada</span>'>
+  <div class="grid-2">
+    <div class="card" data-step="1">
+      <h3>No ejecuta tu código</h3>
+      <p>Dice que funciona. Nunca lo corrió.</p>
+    </div>
+    <div class="card warn" data-step="2">
+      <h3>Inventa funciones</h3>
+      <p>Propone métodos de librerías que no existen. Lo verán en la próxima slide.</p>
+    </div>
+    <div class="card" data-step="3">
+      <h3>Inventa fuentes</h3>
+      <p>Citas y enlaces con apariencia real. Verifícalos antes de usarlos.</p>
+    </div>
+    <div class="card" data-step="4">
+      <h3>Tiene fecha de corte</h3>
+      <p>No sabe nada posterior a su fecha de corte, aunque responda igual de seguro.</p>
+    </div>
+  </div>
+  <Fragment slot="notes">
+    <p>Este es el límite más importante. El asistente no tiene herramientas: no abre su código ni navega, así que puede decir que algo funciona sin haberlo corrido.</p>
+    <p>Inventa funciones y fuentes con el mismo tono que una respuesta verdadera. Transición: veamos uno en código real.</p>
+  </Fragment>
+</Slide>

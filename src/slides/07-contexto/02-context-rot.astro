@@ -1,0 +1,35 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Más lleno, <span class="accent">peor rinde</span>'>
+  <div class="s-thirds">
+    <div class="s-third">Minuto 0–60<br /><span>se recuerda</span></div>
+    <div class="s-third s-lost">Minuto 60–120<br /><span>se pierde</span></div>
+    <div class="s-third">Minuto 120–180<br /><span>se recuerda</span></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="label">Analogía</div>
+      <h3>Una reunión de tres horas</h3>
+      <p>¿Qué se dijo en el minuto 40? Lo del principio y lo último se recuerda. Lo del medio se diluye.</p>
+    </div>
+    <div class="card hi">
+      <div class="label">Chroma · jul-2025</div>
+      <h3>18 modelos probados</h3>
+      <p>Al crecer la entrada, el rendimiento baja y se vuelve menos confiable, incluso en tareas simples.</p>
+      <p class="small"><a href="https://www.trychroma.com/research/context-rot">https://www.trychroma.com/research/context-rot</a></p>
+    </div>
+  </div>
+
+  <style>
+    .s-thirds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .s-third { padding: 24px 28px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-dim); color: var(--accent); font: 500 26px/1.4 var(--mono); }
+    .s-third.s-lost { border-color: var(--danger); background: var(--danger-dim); color: var(--danger); }
+  </style>
+
+  <Fragment slot="notes">
+    <p>Hagan la analogía de la reunión de tres horas: nadie recuerda bien el minuto 40. Chroma probó 18 modelos y midió que el rendimiento baja al crecer la entrada, incluso en tareas simples.</p>
+    <p>Tiempo: 2 min. Transición: si la mesa no puede estar llena, ¿qué hacemos? Cuatro estrategias.</p>
+  </Fragment>
+</Slide>

@@ -1,0 +1,27 @@
+---
+import Slide from '../../components/Slide.astro';
+
+const semanas = [
+  { step: 1, n: 'Semana 1', titulo: 'Tutor socrático', texto: 'Usa un asistente como tutor en tus ramos. Te pregunta; no te copia.' },
+  { step: 2, n: 'Semana 2', titulo: 'Primer agente', texto: 'Instala un agente gratis y pídele la calculadora de notas. Lee cada cambio.' },
+  { step: 3, n: 'Semana 3', titulo: 'Tu AGENTS.md', texto: 'Escribe tu AGENTS.md. Compara resultados con y sin.' },
+  { step: 4, n: 'Semana 4', titulo: 'MCP o skill', texto: 'Conecta un servidor MCP o escribe tu primera skill.' },
+];
+---
+
+<Slide title='Ruta de <span class="accent">cuatro semanas</span>'>
+  <div class="grid-4">
+    {semanas.map((s) => (
+      <div class="card" data-step={s.step}>
+        <div class="label">{s.n}</div>
+        <h3>{s.titulo}</h3>
+        <p>{s.texto}</p>
+      </div>
+    ))}
+  </div>
+  <div class="callout" data-step="5">Regla: nunca entregues lo que no puedes explicar.</div>
+  <Fragment slot="notes">
+    <p>Recorrer las cuatro semanas con una pulsación por tarjeta. Lo que cambia es el rol: primero el asistente enseña, después el agente ejecuta y ustedes revisan, luego escriben sus reglas y al final conectan piezas.</p>
+    <p>Cerrar con la regla y pedirles que la anoten. Tiempo aprox. 2 min.</p>
+  </Fragment>
+</Slide>

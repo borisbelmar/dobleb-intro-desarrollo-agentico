@@ -1,0 +1,25 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Memoria y <span class="accent">subagentes</span>'>
+  <div class="grid-2">
+    <div class="card" data-step="1">
+      <h3>Memoria</h3>
+      <p>Notas que sobreviven a la sesión: preferencias y decisiones.</p>
+      <p>El arnés las vuelve a poner en el contexto al empezar.</p>
+      <div class="callout">memoria: el redondeo va con Decimal, no con float.</div>
+    </div>
+    <div class="card" data-step="2">
+      <h3>Subagentes</h3>
+      <p>Delegar una subtarea a un colega con su propia mesa.</p>
+      <p>Contexto aislado. Devuelve solo el resumen.</p>
+      <div class="callout">subagente: escribe casos de borde y devuelve un resumen.</div>
+    </div>
+  </div>
+  <div class="callout" data-step="3">La memoria guarda lo que sirve después. El subagente protege la ventana de contexto.</div>
+  <Fragment slot="notes">
+    <p>Memoria son notas que sobreviven a la sesión: preferencias y decisiones. No es lo mismo que la sesión, que es el historial reenviado en cada turno. El arnés vuelve a poner las notas en el contexto al empezar.</p>
+    <p>Subagente es un colega con su propia mesa. Recibe una subtarea, trabaja con contexto aislado y devuelve solo el resumen. Así la mesa principal no se llena de ruido. Transición: ahora, los permisos: qué puede hacer sin preguntar. Tiempo aprox.: 2 min.</p>
+  </Fragment>
+</Slide>

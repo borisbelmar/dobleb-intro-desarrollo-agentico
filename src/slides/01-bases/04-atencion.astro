@@ -1,0 +1,28 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='La atención mira el <span class="accent">contexto</span>'>
+  <div class="pairs">
+    <div class="pair">
+      <p class="lead">Me senté en el <span class="kw">banco</span> de la <span class="kw">plaza</span>.</p>
+      <span class="tag" data-step="1">plaza → asiento</span>
+    </div>
+    <div class="pair">
+      <p class="lead">Fui al <span class="kw">banco</span> a <span class="kw">pagar</span> la cuenta.</p>
+      <span class="tag" data-step="2">pagar → institución</span>
+    </div>
+  </div>
+  <div class="callout" data-step="3">Para decidir qué significa banco, la atención mira las palabras cercanas.</div>
+  <div class="small muted">Transformer, 2017 · <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a></div>
+  <Fragment slot="notes">
+    <p>Lean las dos frases. La palabra banco es la misma, pero cambia su significado según plaza o pagar.</p>
+    <p>Eso hace el mecanismo de atención: mira las palabras vecinas antes de decidir. Viene del paper de 2017 que sostiene los LLM actuales. Transición: el modelo no ve palabras, ve trozos. Tiempo: 1.5 min.</p>
+  </Fragment>
+</Slide>
+
+<style>
+  .pairs { display: flex; flex-direction: column; gap: 40px; }
+  .pair { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .kw { color: var(--accent); border-bottom: 2px solid var(--accent); }
+</style>

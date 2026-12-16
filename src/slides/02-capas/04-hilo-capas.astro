@@ -1,0 +1,22 @@
+---
+import Slide from '../../components/Slide.astro';
+---
+
+<Slide title='Qué hace cada capa <span class="accent">con la calculadora</span>'>
+  <table class="t">
+    <thead>
+      <tr><th>Capa</th><th>Con la calculadora de notas</th></tr>
+    </thead>
+    <tbody>
+      <tr data-step="1"><td>LLM</td><td>Completa <code>def promedio(</code> con código plausible. No ejecuta nada.</td></tr>
+      <tr data-step="2"><td>Asistente</td><td>Escribe la función y explica el redondeo.</td></tr>
+      <tr data-step="3"><td>Agente</td><td>Crea <code>notas.py</code>, corre los tests y corrige el redondeo.</td></tr>
+      <tr data-step="4"><td>Orquestación</td><td>Un agente escribe la función. Otro revisa los tests.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout" data-step="5">Misma calculadora. Cada capa agrega algo.</div>
+  <Fragment slot="notes">
+    <p>Leer la tabla de abajo hacia arriba, igual que el diagrama. Pregunten qué le falta a cada fila para ser la siguiente: el asistente no ejecuta el código, el agente sí. Tiempo aprox. 2 min.</p>
+    <p>Transición: la calculadora crece capa por capa. Ahora vamos al modelo que está en el centro de todas.</p>
+  </Fragment>
+</Slide>
